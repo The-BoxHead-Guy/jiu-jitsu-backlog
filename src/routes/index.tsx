@@ -72,7 +72,7 @@ function Dashboard() {
             Retoma donde lo dejaste y sigue evolucionando.
           </p>
           <Button variant="outline" asChild>
-            <Link to="/tecnicas" search={{ q: "" }}>
+            <Link to="/techniques" search={{ q: "" }}>
               Continuar mi aprendizaje <ArrowRight size={12} />
             </Link>
           </Button>
@@ -143,7 +143,7 @@ function Dashboard() {
             <h2>
               En tu radar <span>Sigue practicando</span>
             </h2>
-            <Link to="/tecnicas" search={{ q: "" }} className="section-link">
+            <Link to="/techniques" search={{ q: "" }} className="section-link">
               Ver mis técnicas <ArrowUpRight size={12} />
             </Link>
           </div>
@@ -153,7 +153,7 @@ function Dashboard() {
                 key={t.id}
                 technique={t}
                 index={i}
-                onClick={() => navigate({ to: "/tecnicas", search: { q: t.name } })}
+                onClick={() => navigate({ to: "/techniques", search: { q: t.name } })}
               />
             ))}
           </div>
@@ -216,12 +216,12 @@ function Dashboard() {
         <section>
           <div className="section-header">
             <h2>Últimos entrenamientos</h2>
-            <Link to="/historial" className="section-link">
+            <Link to="/history" className="section-link">
               Ver historial <ArrowUpRight size={12} />
             </Link>
           </div>
           {sessions.slice(0, 2).map((s) => (
-            <Link to="/historial" key={s.id} className="session-row">
+            <Link to="/history" key={s.id} className="session-row">
               <span className="session-icon">
                 <Swords size={15} />
               </span>
@@ -245,7 +245,7 @@ function Dashboard() {
         <section>
           <div className="section-header">
             <h2>Nos vemos en el tatami</h2>
-            <Link to="/eventos" className="section-link">
+            <Link to="/events" className="section-link">
               Todos <ArrowUpRight size={12} />
             </Link>
           </div>

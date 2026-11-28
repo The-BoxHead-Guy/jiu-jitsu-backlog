@@ -5,7 +5,7 @@ import { PageHeading } from "@/features/training/shell";
 import { useTraining } from "@/features/training/store";
 import { pageHead } from "@/features/training/meta";
 import { Button } from "@/components/ui/button";
-export const Route = createFileRoute("/plan-de-juego")({
+export const Route = createFileRoute("/game-plan")({
   head: () => pageHead("Plan de juego", "Conecta tus técnicas en un plan de combate personal."),
   component: Plan,
 });

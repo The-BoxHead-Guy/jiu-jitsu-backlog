@@ -14,7 +14,7 @@ import {
   DialogDescription,
 } from "@/components/ui/dialog";
 import type { Technique } from "@/features/training/data";
-export const Route = createFileRoute("/tecnicas")({
+export const Route = createFileRoute("/techniques")({
   validateSearch: (s: Record<string, unknown>): { q?: string } => ({
     q: typeof s["q"] === "string" ? s["q"] : "",
   }),
@@ -128,7 +128,7 @@ function Techniques() {
               </p>
               <div className="detail-actions">
                 <Button variant="outline" asChild>
-                  <Link to="/estudio">
+                  <Link to="/study">
                     <Box /> Estudio 3D
                   </Link>
                 </Button>
