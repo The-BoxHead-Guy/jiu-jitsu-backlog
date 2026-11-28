@@ -1,0 +1,83 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { GitBranch, CheckCircle2, LockKeyhole, CircleDashed } from "lucide-react";
+import { PageHeading } from "@/features/training/shell";
+import { useTraining } from "@/features/training/store";
+import { StatusBadge } from "@/features/training/technique-card";
+import { pageHead } from "@/features/training/meta";
+export const Route = createFileRoute("/progreso")({
+  head: () =>
+    pageHead(
+      "Árbol de habilidades",
+      "Explora las conexiones entre posiciones, escapes y sumisiones de tu juego.",
+    ),
+  component: Progress,
+});
+function Progress() {
+  const { techniques } = useTraining();
+  return (
+    <>
+      <PageHeading
+        eyebrow="CONECTA TU JUEGO"
+        title="Árbol de habilidades"
+        subtitle="No son técnicas aisladas. Son caminos hacia tu siguiente nivel."
+      />
+      <div className="tree-summary">
+        <span>
+          <i className="legend-dot" /> Dominada
+        </span>
+        <span>
+          <i className="legend-dot practice" /> En práctica
+        </span>
+        <span>
+          <i className="legend-dot locked" /> Por aprender
+        </span>
+        <span>Ruta orientativa · no es un requisito de graduación</span>
+      </div>
+      <div className="skill-tree">
+        <div className="skill-root">
+          <GitBranch size={28} />
+          <h3>Fundamentos de jiu-jitsu</h3>
+          <p>Base, postura y movimiento</p>
+        </div>
+        <div className="tree-stem" />
+        <div className="skill-branches">
+          {[
+            [2, 4, 1],
+            [3, 0, 5],
+          ].map((ids, col) => (
+            <div className="skill-column" key={col}>
+              <h4>{col === 0 ? "DEFENSA Y CONTROL" : "GUARDIA Y ATAQUES"}</h4>
+              {ids.map((id, i) => {
+                const t = techniques[id];
+                if (!t) return null;
+                return (
+                  <div key={t.id}>
+                    {i > 0 && <div className="tree-stem" />}
+                    <Link
+                      to="/tecnicas"
+                      search={{ q: t.name }}
+                      className={`skill-node ${t.status === "Dominada" ? "mastered" : t.status === "Por aprender" ? "waiting" : ""}`}
+                    >
+                      {t.status === "Dominada" ? (
+                        <CheckCircle2 size={20} />
+                      ) : t.status === "Por aprender" ? (
+                        <LockKeyhole size={20} />
+                      ) : (
+                        <CircleDashed size={20} />
+                      )}
+                      <div>
+                        <h3>{t.name}</h3>
+                        <span className="muted-copy">{t.progress}% de dominio</span>
+                      </div>
+                      <StatusBadge status={t.status} />
+                    </Link>
+                  </div>
+                );
+              })}
+            </div>
+          ))}
+        </div>
+      </div>
+    </>
+  );
+}
