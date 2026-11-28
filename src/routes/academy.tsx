@@ -5,7 +5,7 @@ import { PageHeading } from "@/features/training/shell";
 import { students } from "@/features/training/data";
 import { pageHead } from "@/features/training/meta";
 import { Button } from "@/components/ui/button";
-export const Route = createFileRoute("/academia")({
+export const Route = createFileRoute("/academy")({
   head: () =>
     pageHead(
       "Mi academia",

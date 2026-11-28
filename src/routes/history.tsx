@@ -6,7 +6,7 @@ import { PageHeading } from "@/features/training/shell";
 import { pageHead } from "@/features/training/meta";
 import { filterSessions } from "@/features/training/data";
 import { Button } from "@/components/ui/button";
-export const Route = createFileRoute("/historial")({
+export const Route = createFileRoute("/history")({
   head: () =>
     pageHead(
       "Historial de entrenos",

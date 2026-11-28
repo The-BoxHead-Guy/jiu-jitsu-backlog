@@ -31,14 +31,14 @@ import {
 import { useTraining } from "./store";
 const navigation = [
   { to: "/", label: "Mi dashboard", icon: LayoutDashboard },
-  { to: "/tecnicas", label: "Mis técnicas", icon: BookOpen },
-  { to: "/progreso", label: "Árbol de habilidades", icon: GitBranch },
-  { to: "/historial", label: "Historial de entrenos", icon: History },
-  { to: "/plan-de-juego", label: "Plan de juego", icon: Swords },
+  { to: "/techniques", label: "Mis técnicas", icon: BookOpen },
+  { to: "/progress", label: "Árbol de habilidades", icon: GitBranch },
+  { to: "/history", label: "Historial de entrenos", icon: History },
+  { to: "/game-plan", label: "Plan de juego", icon: Swords },
 ] as const;
 const community = [
-  { to: "/academia", label: "Mi academia", icon: Users },
-  { to: "/eventos", label: "Eventos", icon: CalendarDays },
+  { to: "/academy", label: "Mi academia", icon: Users },
+  { to: "/events", label: "Eventos", icon: CalendarDays },
 ] as const;
 export function Brand() {
   return (
@@ -89,7 +89,7 @@ export function AppShell({ children }: { children: ReactNode }) {
               >
                 <n.icon size={18} />
                 <span>{n.label}</span>
-                {n.to === "/tecnicas" && <small>24</small>}
+                {n.to === "/techniques" && <small>24</small>}
               </Link>
             </Button>
           ))}
@@ -105,7 +105,7 @@ export function AppShell({ children }: { children: ReactNode }) {
               >
                 <n.icon size={18} />
                 <span>{n.label}</span>
-                {n.to === "/eventos" && <i className="nav-dot" />}
+                {n.to === "/events" && <i className="nav-dot" />}
               </Link>
             </Button>
           ))}
@@ -157,7 +157,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             <ChevronRight size={13} />
             <strong>
               {[...navigation, ...community].find((n) => n.to === path)?.label ??
-                (path === "/estudio" ? "Estudio 3D" : "Mi dashboard")}
+                (path === "/study" ? "Estudio 3D" : "Mi dashboard")}
             </strong>
           </div>
           <div className="topbar-tools">
@@ -194,7 +194,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                     .map((t) => (
                       <Link
                         key={t.id}
-                        to="/tecnicas"
+                        to="/techniques"
                         search={{ q: t.name }}
                         onClick={() => {
                           setSearchOpen(false);
@@ -224,7 +224,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                 <div className="notification-panel">
                   <strong>Estás al día</strong>
                   <p>El open mat de tu academia es mañana a las 10:00.</p>
-                  <Link to="/eventos" onClick={() => setNotifications(false)}>
+                  <Link to="/events" onClick={() => setNotifications(false)}>
                     Ver eventos <ChevronRight size={14} />
                   </Link>
                 </div>

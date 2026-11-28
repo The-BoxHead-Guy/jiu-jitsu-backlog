@@ -6,7 +6,7 @@ import { events } from "@/features/training/data";
 import { useTraining } from "@/features/training/store";
 import { pageHead } from "@/features/training/meta";
 import { Button } from "@/components/ui/button";
-export const Route = createFileRoute("/eventos")({
+export const Route = createFileRoute("/events")({
   head: () =>
     pageHead(
       "Eventos",

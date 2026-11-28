@@ -4,7 +4,7 @@ import { PageHeading } from "@/features/training/shell";
 import { useTraining } from "@/features/training/store";
 import { StatusBadge } from "@/features/training/technique-card";
 import { pageHead } from "@/features/training/meta";
-export const Route = createFileRoute("/progreso")({
+export const Route = createFileRoute("/progress")({
   head: () =>
     pageHead(
       "Árbol de habilidades",
@@ -54,7 +54,7 @@ function Progress() {
                   <div key={t.id}>
                     {i > 0 && <div className="tree-stem" />}
                     <Link
-                      to="/tecnicas"
+                      to="/techniques"
                       search={{ q: t.name }}
                       className={`skill-node ${t.status === "Dominada" ? "mastered" : t.status === "Por aprender" ? "waiting" : ""}`}
                     >

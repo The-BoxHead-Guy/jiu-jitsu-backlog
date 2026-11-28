@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { PageHeading } from "@/features/training/shell";
 import { pageHead } from "@/features/training/meta";
 import StudyScene from "@/features/training/study-scene";
-export const Route = createFileRoute("/estudio")({
+export const Route = createFileRoute("/study")({
   ssr: false,
   head: () =>
     pageHead(
@@ -26,7 +26,7 @@ function Study() {
         subtitle="Salida de cadera · Diagrama de movimiento básico"
       >
         <Button variant="outline" asChild>
-          <Link to="/tecnicas" search={{ q: "" }}>
+          <Link to="/techniques" search={{ q: "" }}>
             <ArrowLeft /> Mis técnicas
           </Link>
         </Button>

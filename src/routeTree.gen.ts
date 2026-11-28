@@ -10,128 +10,128 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as AcademiaRouteImport } from './routes/academia'
-import { Route as EstudioRouteImport } from './routes/estudio'
-import { Route as EventosRouteImport } from './routes/eventos'
-import { Route as HistorialRouteImport } from './routes/historial'
-import { Route as PlanDeJuegoRouteImport } from './routes/plan-de-juego'
-import { Route as ProgresoRouteImport } from './routes/progreso'
-import { Route as TecnicasRouteImport } from './routes/tecnicas'
+import { Route as AcademyRouteImport } from './routes/academy'
+import { Route as EventsRouteImport } from './routes/events'
+import { Route as GamePlanRouteImport } from './routes/game-plan'
+import { Route as HistoryRouteImport } from './routes/history'
+import { Route as ProgressRouteImport } from './routes/progress'
+import { Route as StudyRouteImport } from './routes/study'
+import { Route as TechniquesRouteImport } from './routes/techniques'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AcademiaRoute = AcademiaRouteImport.update({
-  id: '/academia',
-  path: '/academia',
+const AcademyRoute = AcademyRouteImport.update({
+  id: '/academy',
+  path: '/academy',
   getParentRoute: () => rootRouteImport,
 } as any)
-const EstudioRoute = EstudioRouteImport.update({
-  id: '/estudio',
-  path: '/estudio',
+const EventsRoute = EventsRouteImport.update({
+  id: '/events',
+  path: '/events',
   getParentRoute: () => rootRouteImport,
 } as any)
-const EventosRoute = EventosRouteImport.update({
-  id: '/eventos',
-  path: '/eventos',
+const GamePlanRoute = GamePlanRouteImport.update({
+  id: '/game-plan',
+  path: '/game-plan',
   getParentRoute: () => rootRouteImport,
 } as any)
-const HistorialRoute = HistorialRouteImport.update({
-  id: '/historial',
-  path: '/historial',
+const HistoryRoute = HistoryRouteImport.update({
+  id: '/history',
+  path: '/history',
   getParentRoute: () => rootRouteImport,
 } as any)
-const PlanDeJuegoRoute = PlanDeJuegoRouteImport.update({
-  id: '/plan-de-juego',
-  path: '/plan-de-juego',
+const ProgressRoute = ProgressRouteImport.update({
+  id: '/progress',
+  path: '/progress',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ProgresoRoute = ProgresoRouteImport.update({
-  id: '/progreso',
-  path: '/progreso',
+const StudyRoute = StudyRouteImport.update({
+  id: '/study',
+  path: '/study',
   getParentRoute: () => rootRouteImport,
 } as any)
-const TecnicasRoute = TecnicasRouteImport.update({
-  id: '/tecnicas',
-  path: '/tecnicas',
+const TechniquesRoute = TechniquesRouteImport.update({
+  id: '/techniques',
+  path: '/techniques',
   getParentRoute: () => rootRouteImport,
 } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/academia': typeof AcademiaRoute
-  '/estudio': typeof EstudioRoute
-  '/eventos': typeof EventosRoute
-  '/historial': typeof HistorialRoute
-  '/plan-de-juego': typeof PlanDeJuegoRoute
-  '/progreso': typeof ProgresoRoute
-  '/tecnicas': typeof TecnicasRoute
+  '/academy': typeof AcademyRoute
+  '/events': typeof EventsRoute
+  '/game-plan': typeof GamePlanRoute
+  '/history': typeof HistoryRoute
+  '/progress': typeof ProgressRoute
+  '/study': typeof StudyRoute
+  '/techniques': typeof TechniquesRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/academia': typeof AcademiaRoute
-  '/estudio': typeof EstudioRoute
-  '/eventos': typeof EventosRoute
-  '/historial': typeof HistorialRoute
-  '/plan-de-juego': typeof PlanDeJuegoRoute
-  '/progreso': typeof ProgresoRoute
-  '/tecnicas': typeof TecnicasRoute
+  '/academy': typeof AcademyRoute
+  '/events': typeof EventsRoute
+  '/game-plan': typeof GamePlanRoute
+  '/history': typeof HistoryRoute
+  '/progress': typeof ProgressRoute
+  '/study': typeof StudyRoute
+  '/techniques': typeof TechniquesRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/academia': typeof AcademiaRoute
-  '/estudio': typeof EstudioRoute
-  '/eventos': typeof EventosRoute
-  '/historial': typeof HistorialRoute
-  '/plan-de-juego': typeof PlanDeJuegoRoute
-  '/progreso': typeof ProgresoRoute
-  '/tecnicas': typeof TecnicasRoute
+  '/academy': typeof AcademyRoute
+  '/events': typeof EventsRoute
+  '/game-plan': typeof GamePlanRoute
+  '/history': typeof HistoryRoute
+  '/progress': typeof ProgressRoute
+  '/study': typeof StudyRoute
+  '/techniques': typeof TechniquesRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
-    | '/academia'
-    | '/estudio'
-    | '/eventos'
-    | '/historial'
-    | '/plan-de-juego'
-    | '/progreso'
-    | '/tecnicas'
+    | '/academy'
+    | '/events'
+    | '/game-plan'
+    | '/history'
+    | '/progress'
+    | '/study'
+    | '/techniques'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
-    | '/academia'
-    | '/estudio'
-    | '/eventos'
-    | '/historial'
-    | '/plan-de-juego'
-    | '/progreso'
-    | '/tecnicas'
+    | '/academy'
+    | '/events'
+    | '/game-plan'
+    | '/history'
+    | '/progress'
+    | '/study'
+    | '/techniques'
   id:
     | '__root__'
     | '/'
-    | '/academia'
-    | '/estudio'
-    | '/eventos'
-    | '/historial'
-    | '/plan-de-juego'
-    | '/progreso'
-    | '/tecnicas'
+    | '/academy'
+    | '/events'
+    | '/game-plan'
+    | '/history'
+    | '/progress'
+    | '/study'
+    | '/techniques'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  AcademiaRoute: typeof AcademiaRoute
-  EstudioRoute: typeof EstudioRoute
-  EventosRoute: typeof EventosRoute
-  HistorialRoute: typeof HistorialRoute
-  PlanDeJuegoRoute: typeof PlanDeJuegoRoute
-  ProgresoRoute: typeof ProgresoRoute
-  TecnicasRoute: typeof TecnicasRoute
+  AcademyRoute: typeof AcademyRoute
+  EventsRoute: typeof EventsRoute
+  GamePlanRoute: typeof GamePlanRoute
+  HistoryRoute: typeof HistoryRoute
+  ProgressRoute: typeof ProgressRoute
+  StudyRoute: typeof StudyRoute
+  TechniquesRoute: typeof TechniquesRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -143,53 +143,53 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/academia': {
-      id: '/academia'
-      path: '/academia'
-      fullPath: '/academia'
-      preLoaderRoute: typeof AcademiaRouteImport
+    '/academy': {
+      id: '/academy'
+      path: '/academy'
+      fullPath: '/academy'
+      preLoaderRoute: typeof AcademyRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/estudio': {
-      id: '/estudio'
-      path: '/estudio'
-      fullPath: '/estudio'
-      preLoaderRoute: typeof EstudioRouteImport
+    '/events': {
+      id: '/events'
+      path: '/events'
+      fullPath: '/events'
+      preLoaderRoute: typeof EventsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/eventos': {
-      id: '/eventos'
-      path: '/eventos'
-      fullPath: '/eventos'
-      preLoaderRoute: typeof EventosRouteImport
+    '/game-plan': {
+      id: '/game-plan'
+      path: '/game-plan'
+      fullPath: '/game-plan'
+      preLoaderRoute: typeof GamePlanRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/historial': {
-      id: '/historial'
-      path: '/historial'
-      fullPath: '/historial'
-      preLoaderRoute: typeof HistorialRouteImport
+    '/history': {
+      id: '/history'
+      path: '/history'
+      fullPath: '/history'
+      preLoaderRoute: typeof HistoryRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/plan-de-juego': {
-      id: '/plan-de-juego'
-      path: '/plan-de-juego'
-      fullPath: '/plan-de-juego'
-      preLoaderRoute: typeof PlanDeJuegoRouteImport
+    '/progress': {
+      id: '/progress'
+      path: '/progress'
+      fullPath: '/progress'
+      preLoaderRoute: typeof ProgressRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/progreso': {
-      id: '/progreso'
-      path: '/progreso'
-      fullPath: '/progreso'
-      preLoaderRoute: typeof ProgresoRouteImport
+    '/study': {
+      id: '/study'
+      path: '/study'
+      fullPath: '/study'
+      preLoaderRoute: typeof StudyRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/tecnicas': {
-      id: '/tecnicas'
-      path: '/tecnicas'
-      fullPath: '/tecnicas'
-      preLoaderRoute: typeof TecnicasRouteImport
+    '/techniques': {
+      id: '/techniques'
+      path: '/techniques'
+      fullPath: '/techniques'
+      preLoaderRoute: typeof TechniquesRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -197,13 +197,13 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  AcademiaRoute: AcademiaRoute,
-  EstudioRoute: EstudioRoute,
-  EventosRoute: EventosRoute,
-  HistorialRoute: HistorialRoute,
-  PlanDeJuegoRoute: PlanDeJuegoRoute,
-  ProgresoRoute: ProgresoRoute,
-  TecnicasRoute: TecnicasRoute,
+  AcademyRoute: AcademyRoute,
+  EventsRoute: EventsRoute,
+  GamePlanRoute: GamePlanRoute,
+  HistoryRoute: HistoryRoute,
+  ProgressRoute: ProgressRoute,
+  StudyRoute: StudyRoute,
+  TechniquesRoute: TechniquesRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
