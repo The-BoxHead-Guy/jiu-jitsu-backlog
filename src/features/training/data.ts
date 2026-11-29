@@ -1,3 +1,5 @@
+import { daysAgoISO, parseLocalDate, todayISO } from "@/lib/dates";
+
 export type Technique = {
   id: number;
   name: string;
@@ -112,53 +114,58 @@ export type Session = {
   techniques: string[];
   note: string;
 };
-export const initialSessions: Session[] = [
-  {
-    id: 1,
-    date: "2026-11-26",
-    title: "Guardia cerrada y ataques",
-    type: "Gi",
-    duration: 90,
-    techniques: ["Triángulo desde guardia", "Armbar desde guardia"],
-    note: "Mejorar el ángulo antes de cerrar el triángulo. Buen control de postura.",
-  },
-  {
-    id: 2,
-    date: "2026-11-24",
-    title: "Pases y control lateral",
-    type: "No-Gi",
-    duration: 60,
-    techniques: ["Pase de guardia con rodilla"],
-    note: "Mantener el underhook durante todo el pase.",
-  },
-  {
-    id: 3,
-    date: "2026-11-21",
-    title: "Defensa y recuperación",
-    type: "Gi",
-    duration: 90,
-    techniques: ["Escape de montada", "Raspado de tijera"],
-    note: "Practiqué los escapes con compañeros de mayor peso.",
-  },
-  {
-    id: 4,
-    date: "2026-10-28",
-    title: "Fundamentos de guardia",
-    type: "Gi",
-    duration: 75,
-    techniques: ["Raspado de tijera"],
-    note: "Trabajar el desequilibrio antes del raspado.",
-  },
-  {
-    id: 5,
-    date: "2026-09-18",
-    title: "Primeros ataques",
-    type: "Gi",
-    duration: 60,
-    techniques: ["Armbar desde guardia"],
-    note: "Revisar la posición de la rodilla.",
-  },
-];
+export function buildInitialSessions(today: Date = new Date()): Session[] {
+  const date = (daysAgo: number) => daysAgoISO(daysAgo, today);
+  return [
+    {
+      id: 1,
+      date: date(1),
+      title: "Guardia cerrada y ataques",
+      type: "Gi",
+      duration: 90,
+      techniques: ["Triángulo desde guardia", "Armbar desde guardia"],
+      note: "Mejorar el ángulo antes de cerrar el triángulo. Buen control de postura.",
+    },
+    {
+      id: 2,
+      date: date(4),
+      title: "Pases y control lateral",
+      type: "No-Gi",
+      duration: 60,
+      techniques: ["Pase de guardia con rodilla"],
+      note: "Mantener el underhook durante todo el pase.",
+    },
+    {
+      id: 3,
+      date: date(7),
+      title: "Defensa y recuperación",
+      type: "Gi",
+      duration: 90,
+      techniques: ["Escape de montada", "Raspado de tijera"],
+      note: "Practiqué los escapes con compañeros de mayor peso.",
+    },
+    {
+      id: 4,
+      date: date(30),
+      title: "Fundamentos de guardia",
+      type: "Gi",
+      duration: 75,
+      techniques: ["Raspado de tijera"],
+      note: "Trabajar el desequilibrio antes del raspado.",
+    },
+    {
+      id: 5,
+      date: date(70),
+      title: "Primeros ataques",
+      type: "Gi",
+      duration: 60,
+      techniques: ["Armbar desde guardia"],
+      note: "Revisar la posición de la rodilla.",
+    },
+  ];
+}
+
+export const initialSessions: Session[] = buildInitialSessions();
 export const students = [
   { name: "Alejandro Martínez", initials: "AM", belt: "Azul", attendance: 92, sessions: 48 },
   { name: "Lucía Fernández", initials: "LF", belt: "Blanco", attendance: 86, sessions: 24 },
@@ -171,6 +178,7 @@ export const events = [
     id: 1,
     day: "28",
     month: "NOV",
+    dateISO: "2026-11-28",
     title: "Open mat · Sábado de rolls",
     date: "Sábado, 28 noviembre · 10:00",
     location: "Academia Arashi",
@@ -180,6 +188,7 @@ export const events = [
     id: 2,
     day: "05",
     month: "DIC",
+    dateISO: "2026-12-05",
     title: "Seminario de guardia y transiciones",
     date: "Sábado, 5 diciembre · 11:00",
     location: "Academia Arashi",
@@ -189,17 +198,19 @@ export const events = [
     id: 3,
     day: "12",
     month: "DIC",
+    dateISO: "2026-12-12",
     title: "Copa de Jiu-Jitsu · Invierno",
     date: "Sábado, 12 diciembre · 09:00",
     location: "Polideportivo Central",
     type: "Competición",
   },
 ];
-export function filterSessions(sessions: Session[], months: number, reference = "2026-11-27") {
-  const end = new Date(`${reference}T23:59:59Z`);
-  const start = new Date(end);
-  start.setUTCMonth(start.getUTCMonth() - months);
-  return sessions.filter(
-    (s) => new Date(`${s.date}T12:00:00Z`) >= start && new Date(`${s.date}T12:00:00Z`) <= end,
-  );
+export function filterSessions(sessions: Session[], months: number, reference = todayISO()) {
+  const end = parseLocalDate(reference);
+  const start = parseLocalDate(reference);
+  start.setMonth(start.getMonth() - months);
+  return sessions.filter((session) => {
+    const date = parseLocalDate(session.date);
+    return date >= start && date <= end;
+  });
 }
