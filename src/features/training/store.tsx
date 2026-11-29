@@ -1,5 +1,25 @@
-import { createContext, useContext, useState, type ReactNode } from "react";
-import { initialTechniques, initialSessions, type Technique, type Session } from "./data";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
+
+import type { Session, Technique } from "./data";
+import {
+  seedState,
+  type GamePlan,
+  type TrainingRepository,
+  type TrainingState,
+} from "./repository";
+import { getTrainingState, saveTrainingState } from "./training-fns";
+
+export type SaveStatus = "idle" | "saving" | "error";
+
 type TrainingStore = {
   techniques: Technique[];
   sessions: Session[];
@@ -7,51 +27,124 @@ type TrainingStore = {
   addSession: (session: Omit<Session, "id">) => void;
   joined: number[];
   toggleEvent: (id: number) => void;
+  gamePlan: GamePlan;
+  saveGamePlan: (plan: GamePlan) => void;
+  saveStatus: SaveStatus;
   sessionOpen: boolean;
   setSessionOpen: (open: boolean) => void;
 };
+
+const remoteRepository: TrainingRepository = {
+  load: () => getTrainingState(),
+  save: async (_profileId, state) => {
+    const result = await saveTrainingState({ data: state });
+    if (!result.ok) throw new Error(result.error);
+  },
+};
+
 const Context = createContext<TrainingStore | null>(null);
-export function TrainingProvider({ children }: { children: ReactNode }) {
-  const [techniques, setTechniques] = useState(initialTechniques);
-  const [sessions, setSessions] = useState(initialSessions);
-  const [joined, setJoined] = useState<number[]>([]);
+
+export function TrainingProvider({
+  children,
+  repository = remoteRepository,
+}: {
+  children: ReactNode;
+  repository?: TrainingRepository;
+}) {
+  const [state, setState] = useState<TrainingState>(seedState);
+  const [saveStatus, setSaveStatus] = useState<SaveStatus>("idle");
   const [sessionOpen, setSessionOpen] = useState(false);
-  return (
-    <Context.Provider
-      value={{
-        techniques,
-        sessions,
-        joined,
-        sessionOpen,
-        setSessionOpen,
-        review: (id) =>
-          setTechniques((items) =>
-            items.map((t) =>
-              t.id === id
-                ? {
-                    ...t,
-                    progress: Math.min(t.progress + 10, 100),
-                    sessions: t.sessions + 1,
-                    status: t.progress + 10 >= 100 ? "Dominada" : "En práctica",
-                  }
-                : t,
-            ),
-          ),
-        addSession: (session) =>
-          setSessions((items) => [
-            { ...session, id: Math.max(0, ...items.map((s) => s.id)) + 1 },
-            ...items,
-          ]),
-        toggleEvent: (id) =>
-          setJoined((items) =>
-            items.includes(id) ? items.filter((i) => i !== id) : [...items, id],
-          ),
-      }}
-    >
-      {children}
-    </Context.Provider>
+  const stateRef = useRef(state);
+  const dirtyRef = useRef(false);
+  const saveQueueRef = useRef<Promise<void>>(Promise.resolve());
+  const saveSequenceRef = useRef(0);
+
+  useEffect(() => {
+    let cancelled = false;
+    repository
+      .load("")
+      .then((loaded) => {
+        if (cancelled || dirtyRef.current) return;
+        stateRef.current = loaded;
+        setState(loaded);
+      })
+      .catch((error: unknown) => {
+        console.error("Failed to load training profile", error);
+        if (!cancelled) setSaveStatus("error");
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [repository]);
+
+  const commit = useCallback(
+    (update: (current: TrainingState) => TrainingState) => {
+      const next = update(stateRef.current);
+      stateRef.current = next;
+      dirtyRef.current = true;
+      setState(next);
+      setSaveStatus("saving");
+
+      const sequence = ++saveSequenceRef.current;
+      saveQueueRef.current = saveQueueRef.current
+        .then(() => repository.save("", next))
+        .then(() => {
+          if (sequence === saveSequenceRef.current) setSaveStatus("idle");
+        })
+        .catch((error: unknown) => {
+          console.error("Failed to save training profile", error);
+          if (sequence === saveSequenceRef.current) setSaveStatus("error");
+        });
+    },
+    [repository],
   );
+
+  const value = useMemo<TrainingStore>(
+    () => ({
+      techniques: state.techniques,
+      sessions: state.sessions,
+      joined: state.joined,
+      gamePlan: state.gamePlan,
+      saveStatus,
+      sessionOpen,
+      setSessionOpen,
+      review: (id) =>
+        commit((current) => ({
+          ...current,
+          techniques: current.techniques.map((technique) => {
+            if (technique.id !== id) return technique;
+            const progress = Math.min(technique.progress + 10, 100);
+            return {
+              ...technique,
+              progress,
+              sessions: technique.sessions + 1,
+              status: progress >= 100 ? "Dominada" : "En práctica",
+            };
+          }),
+        })),
+      addSession: (session) =>
+        commit((current) => ({
+          ...current,
+          sessions: [
+            { ...session, id: Math.max(0, ...current.sessions.map((item) => item.id)) + 1 },
+            ...current.sessions,
+          ],
+        })),
+      toggleEvent: (id) =>
+        commit((current) => ({
+          ...current,
+          joined: current.joined.includes(id)
+            ? current.joined.filter((item) => item !== id)
+            : [...current.joined, id],
+        })),
+      saveGamePlan: (plan) => commit((current) => ({ ...current, gamePlan: plan })),
+    }),
+    [commit, saveStatus, sessionOpen, state],
+  );
+
+  return <Context.Provider value={value}>{children}</Context.Provider>;
 }
+
 export function useTraining() {
   const value = useContext(Context);
   if (!value) throw new Error("TrainingProvider is required");

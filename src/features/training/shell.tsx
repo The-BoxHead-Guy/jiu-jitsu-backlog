@@ -1,5 +1,5 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { useState, type FormEvent, type ReactNode } from "react";
+import { useState, type ReactNode, type SubmitEvent } from "react";
 import {
   LayoutDashboard,
   BookOpen,
@@ -29,6 +29,8 @@ import {
   DialogDescription,
 } from "@/components/ui/dialog";
 import { useTraining } from "./store";
+import { submitFeedback } from "@/features/feedback/feedback-fns";
+import { todayISO } from "@/lib/dates";
 const navigation = [
   { to: "/", label: "Mi dashboard", icon: LayoutDashboard },
   { to: "/techniques", label: "Mis técnicas", icon: BookOpen },
@@ -61,9 +63,10 @@ export function AppShell({ children }: { children: ReactNode }) {
   const [mobile, setMobile] = useState(false);
   const [notifications, setNotifications] = useState(false);
   const [help, setHelp] = useState(false);
+  const [feedbackOpen, setFeedbackOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [searchOpen, setSearchOpen] = useState(false);
-  const { techniques } = useTraining();
+  const { techniques, saveStatus } = useTraining();
   return (
     <div className="app-shell">
       <aside className={`sidebar ${mobile ? "sidebar-open" : ""}`}>
@@ -89,7 +92,7 @@ export function AppShell({ children }: { children: ReactNode }) {
               >
                 <n.icon size={18} />
                 <span>{n.label}</span>
-                {n.to === "/techniques" && <small>24</small>}
+                {n.to === "/techniques" && <small>{techniques.length}</small>}
               </Link>
             </Button>
           ))}
@@ -235,8 +238,18 @@ export function AppShell({ children }: { children: ReactNode }) {
           </div>
         </header>
         <main className="page-content">{children}</main>
+        {saveStatus === "error" && (
+          <div className="save-error" role="status">
+            No se pudo guardar en este navegador. Inténtalo de nuevo.
+          </div>
+        )}
         <footer className="page-footer">
-          <span>El progreso se construye en el tatami.</span>
+          <span>
+            El progreso se construye en el tatami.{" "}
+            <button type="button" className="footer-feedback" onClick={() => setFeedbackOpen(true)}>
+              Enviar comentarios
+            </button>
+          </span>
           <span>
             THE JIU-JITSU BACKLOG <span className="footer-dot">•</span>{" "}
             <span>Demo · Datos ficticios</span>
@@ -244,13 +257,15 @@ export function AppShell({ children }: { children: ReactNode }) {
         </footer>
       </div>
       <SessionDialog />
+      <FeedbackDialog open={feedbackOpen} onOpenChange={setFeedbackOpen} />
       <Dialog open={help} onOpenChange={setHelp}>
         <DialogContent>
           <DialogHeader>
             <DialogTitle>Tu siguiente versión empieza aquí.</DialogTitle>
             <DialogDescription>
-              Esta es una demo de validación con información ficticia. Los cambios permanecen
-              durante esta visita; no hay cuentas reales ni datos compartidos.
+              Esta es una demo de validación con información ficticia. Tu perfil se guarda de forma
+              anónima en este navegador; no hay cuentas reales ni datos compartidos. Si borras las
+              cookies, empezarás de nuevo con los datos de ejemplo.
             </DialogDescription>
           </DialogHeader>
           <p className="muted-copy">
@@ -287,7 +302,7 @@ export function PageHeading({
 export function SessionDialog() {
   const { sessionOpen, setSessionOpen, addSession, techniques } = useTraining();
   const [saved, setSaved] = useState(false);
-  function submit(e: FormEvent<HTMLFormElement>) {
+  function submit(e: SubmitEvent<HTMLFormElement>) {
     e.preventDefault();
     const f = new FormData(e.currentTarget);
     const technique = String(f.get("technique") || "Práctica libre");
@@ -343,7 +358,7 @@ export function SessionDialog() {
             </label>
             <label>
               Fecha
-              <input type="date" name="date" defaultValue="2026-11-27" max="2026-11-27" required />
+              <input type="date" name="date" defaultValue={todayISO()} max={todayISO()} required />
             </label>
             <label>
               Modalidad
@@ -371,6 +386,124 @@ export function SessionDialog() {
             </label>
             <Button type="submit" className="form-full">
               <Plus /> Guardar entrenamiento
+            </Button>
+          </form>
+        )}
+      </DialogContent>
+    </Dialog>
+  );
+}
+function FeedbackDialog({
+  open,
+  onOpenChange,
+}: {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+}) {
+  const [rating, setRating] = useState<number | null>(null);
+  const [comment, setComment] = useState("");
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
+
+  function reset() {
+    setRating(null);
+    setComment("");
+    setStatus("idle");
+  }
+
+  async function submit(event: SubmitEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (status === "sending") return;
+    setStatus("sending");
+    const form = new FormData(event.currentTarget);
+
+    try {
+      const result = await submitFeedback({
+        data: {
+          ...(rating === null ? {} : { rating }),
+          comment,
+          path: window.location.pathname,
+          website: String(form.get("website") ?? ""),
+        },
+      });
+      if (!result.ok) throw new Error(result.error);
+      setStatus("sent");
+    } catch (error) {
+      console.error("Failed to submit feedback", error);
+      setStatus("error");
+    }
+  }
+
+  return (
+    <Dialog
+      open={open}
+      onOpenChange={(next) => {
+        onOpenChange(next);
+        if (!next) reset();
+      }}
+    >
+      <DialogContent>
+        <DialogHeader>
+          <DialogTitle>Enviar comentarios</DialogTitle>
+          <DialogDescription>
+            Tu opinión ayuda a mejorar esta demo. Los comentarios se envían de forma anónima y sin
+            seguimiento.
+          </DialogDescription>
+        </DialogHeader>
+        {status === "sent" ? (
+          <div className="success-state">
+            <span>
+              <Check size={30} />
+            </span>
+            <p>Gracias, lo tendremos en cuenta</p>
+            <Button
+              onClick={() => {
+                onOpenChange(false);
+                reset();
+              }}
+            >
+              Cerrar
+            </Button>
+          </div>
+        ) : (
+          <form className="form-grid" onSubmit={submit}>
+            <fieldset className="form-full feedback-rating">
+              <legend>¿Cómo lo valoras? (opcional)</legend>
+              <div role="group" aria-label="Valoración de 1 a 5">
+                {[1, 2, 3, 4, 5].map((value) => (
+                  <button
+                    type="button"
+                    key={value}
+                    className="rating-pill"
+                    aria-pressed={rating === value}
+                    onClick={() => setRating(rating === value ? null : value)}
+                  >
+                    {value}
+                  </button>
+                ))}
+              </div>
+            </fieldset>
+            <label className="form-full">
+              Comentario (opcional)
+              <textarea
+                name="comment"
+                rows={3}
+                maxLength={1000}
+                value={comment}
+                onChange={(event) => setComment(event.target.value)}
+                placeholder="¿Qué te ha funcionado? ¿Qué mejorarías?"
+              />
+            </label>
+            <label className="feedback-honeypot" aria-hidden="true">
+              No rellenar
+              <input name="website" tabIndex={-1} autoComplete="off" />
+            </label>
+            {status === "error" && (
+              <p className="feedback-error form-full" role="alert">
+                No se pudo enviar. Inténtalo de nuevo.
+              </p>
+            )}
+            <Button type="submit" className="form-full" disabled={status === "sending"}>
+              {status === "sending" ? "Enviando…" : "Enviar comentario"}
             </Button>
           </form>
         )}

@@ -16,6 +16,10 @@ export const Route = createFileRoute("/academy")({
 function Academy() {
   const [belt, setBelt] = useState("Todos");
   const [roster, setRoster] = useState(students);
+  const averageAttendance = Math.round(
+    students.reduce((sum, student) => sum + student.attendance, 0) / students.length,
+  );
+  const beltsRepresented = new Set(students.map((student) => student.belt)).size;
   return (
     <>
       <PageHeading
@@ -40,9 +44,9 @@ function Academy() {
             <Users />
           </div>
           <div className="stat-number">
-            <strong>32</strong>
+            <strong>{students.length}</strong>
           </div>
-          <p className="stat-detail">5 perfiles de muestra</p>
+          <p className="stat-detail">Perfiles de muestra</p>
         </article>
         <article className="stat-card">
           <div className="stat-label">
@@ -51,20 +55,21 @@ function Academy() {
           </div>
           <div className="stat-number">
             <strong>
-              88<span className="text-muted-foreground">%</span>
+              {averageAttendance}
+              <span className="text-muted-foreground">%</span>
             </strong>
           </div>
           <p className="stat-detail positive">Compromiso constante</p>
         </article>
         <article className="stat-card">
           <div className="stat-label">
-            Graduaciones este año
+            Cinturones representados
             <Award />
           </div>
           <div className="stat-number">
-            <strong>8</strong>
+            <strong>{beltsRepresented}</strong>
           </div>
-          <p className="stat-detail">Cada cinturón cuenta una historia</p>
+          <p className="stat-detail">Datos de muestra</p>
         </article>
       </div>
       <div className="toolbar">
