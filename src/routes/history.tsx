@@ -5,6 +5,7 @@ import { useTraining } from "@/features/training/store";
 import { PageHeading } from "@/features/training/shell";
 import { pageHead } from "@/features/training/meta";
 import { filterSessions } from "@/features/training/data";
+import { formatLongDate } from "@/lib/dates";
 import { Button } from "@/components/ui/button";
 export const Route = createFileRoute("/history")({
   head: () =>
@@ -57,13 +58,7 @@ function History() {
               <div>
                 <h3>{s.title}</h3>
                 <time>
-                  {new Date(`${s.date}T12:00:00Z`).toLocaleDateString("es-ES", {
-                    day: "numeric",
-                    month: "long",
-                    year: "numeric",
-                    timeZone: "UTC",
-                  })}{" "}
-                  · {s.duration} minutos
+                  {formatLongDate(s.date)} · {s.duration} minutos
                 </time>
               </div>
               <span className="badge waiting">{s.type}</span>
