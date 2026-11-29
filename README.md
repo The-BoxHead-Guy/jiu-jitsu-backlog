@@ -22,6 +22,24 @@ pnpm dev
 - `pnpm lint` — lint the project
 - `pnpm format` — format with Prettier
 
+## Deployment
+
+The site is deployed to Netlify at <https://jiu-jitsu-backlog.netlify.app>.
+
+```sh
+netlify deploy --build          # preview deploy
+netlify deploy --build --prod   # production deploy
+```
+
+The build command and publish directory live in `netlify.toml`.
+
+## Privacy
+
+There are no accounts, analytics SDKs or tracking cookies. A random profile ID lives in an
+HTTP-only cookie and the training data is stored per profile in Netlify Blobs. Feedback is sent
+to a separate Netlify Blobs store with no third-party tracking; Netlify Analytics is not enabled.
+Clearing cookies starts a fresh anonymous profile with the example data.
+
 ## Built with
 
 - TanStack Start
