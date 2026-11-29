@@ -1425,6 +1425,79 @@
   align-items: center;
   gap: 6px;
 }
+.save-error {
+  margin: 0 34px 12px;
+  padding: 8px 12px;
+  border: 1px solid #b4534b;
+  border-radius: 6px;
+  color: #f3b8b3;
+  background: rgba(180, 83, 75, 0.12);
+  font-size: 11px;
+}
+.footer-feedback {
+  margin-left: 4px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--primary);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+.footer-feedback:hover {
+  color: var(--foreground);
+}
+.footer-feedback:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+.feedback-rating {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.feedback-rating legend {
+  margin-bottom: 6px;
+  padding: 0;
+  color: var(--muted-foreground);
+  font-size: 11px;
+}
+.feedback-rating > div {
+  display: flex;
+  gap: 6px;
+}
+.rating-pill {
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--secondary);
+  color: var(--foreground);
+  font-size: 12px;
+  cursor: pointer;
+}
+.rating-pill[aria-pressed="true"] {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+.rating-pill:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+.feedback-honeypot {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.feedback-error {
+  margin: 0;
+  color: #f3b8b3;
+  font-size: 11px;
+}
 .academy-banner {
   display: flex;
   align-items: center;
