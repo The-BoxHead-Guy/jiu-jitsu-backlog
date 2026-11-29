@@ -15,9 +15,8 @@ import {
 } from "@/components/ui/dialog";
 import type { Technique } from "@/features/training/data";
 export const Route = createFileRoute("/techniques")({
-  validateSearch: (s: Record<string, unknown>): { q?: string } => ({
-    q: typeof s["q"] === "string" ? s["q"] : "",
-  }),
+  validateSearch: (s: Record<string, unknown>): { q?: string } =>
+    typeof s["q"] === "string" ? { q: s["q"] } : {},
   head: () =>
     pageHead(
       "Mis técnicas",
@@ -97,7 +96,7 @@ function Techniques() {
         </div>
       )}
       <p className="prototype-notice">
-        Biblioteca de muestra · 6 de las 24 técnicas del perfil ficticio. Las fotografías son
+        Biblioteca de muestra · {techniques.length} técnicas de muestra. Las fotografías son
         ilustrativas.
       </p>
       <Dialog
