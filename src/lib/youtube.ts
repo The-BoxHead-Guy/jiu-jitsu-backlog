@@ -13,7 +13,7 @@ const ALLOWED_HOSTS = new Set([
 
 const PATH_PREFIXES = new Set(["shorts", "embed", "live", "v"]);
 
-export type YouTubeThumbnailVariant = "maxresdefault" | "sddefault" | "hqdefault";
+export type YouTubeThumbnailVariant = "hqdefault" | "mqdefault";
 
 function withScheme(input: string): string {
   return /^[a-z][a-z0-9+.-]*:\/\//i.test(input) ? input : `https://${input}`;
@@ -58,9 +58,9 @@ export function parseYouTubeVideoId(input: string): string | null {
 
 export function youTubeThumbnailUrl(
   id: string,
-  variant: YouTubeThumbnailVariant = "maxresdefault",
+  variant: YouTubeThumbnailVariant = "hqdefault",
 ): string {
-  return `https://i.ytimg.com/vi/${id}/${variant}.jpg`;
+  return `https://i.ytimg.com/vi_webp/${id}/${variant}.webp`;
 }
 
 export function youTubeWatchUrl(id: string): string {
