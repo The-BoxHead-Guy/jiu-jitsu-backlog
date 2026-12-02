@@ -7,12 +7,13 @@
 **Validated decisions.**
 - Creation is a dialog opened from the `/techniques` heading, with two Radix tabs ("Datos" / "Videos"). This restores the shadcn `tabs.tsx` component deleted in `1e80d19` and adds `@radix-ui/react-tabs`.
 - Videos are a list, appended in insertion order. There is **no** reorder or "make cover" UI: the first video is the cover everywhere, and removing it promotes the next one. Max 10 videos per technique, deduped by video ID.
-- A video stores only `{ id, title }`. The thumbnail is derived from the ID: `maxresdefault` → `sddefault` → `hqdefault` → icon. Thumbnails are hotlinked from `i.ytimg.com`; no proxy.
+- A video stores only `{ id, title }`. The thumbnail is `https://i.ytimg.com/vi_webp/<id>/hqdefault.webp`, which YouTube exposes for every processed video; 16:9 containers crop its 4:3 bars. Thumbnails are hotlinked from `i.ytimg.com`; no proxy and no runtime fallback.
 - Titles are fetched server-side at save time via YouTube oEmbed for videos whose stored title is empty or `"Video de YouTube"`. A failed fetch never blocks the save; that video keeps an empty title and is retried on the next edit save.
 - Edit covers metadata and media only; `status`, `progress` and `sessions` stay owned by the review flow. Deletion is confirmed by a second view inside the same dialog (no `window.confirm`, no nested dialog). New techniques append to the end of the list.
 - `trainingStateSchema` stays at `version: 1`: `videos` is added with a zod default of `[]`, so every saved profile remains valid. `knownTechniqueIds` stops whitelisting technique IDs (event IDs keep their whitelist).
 - The `/progress` skill tree resolves techniques by real ID (`[[3,5,2],[4,1,6]]` preserves today's visual mapping) and hides deleted nodes.
 - The README loses its absolute "no third-party tracking" claim; no consent gate or privacy copy is added in this MVP.
+- Technique dialogs are 42rem wide on desktop and occupy the full viewport below 640px.
 
 **Assumptions.** UI copy is Spanish. There are no roles or accounts. `sessions[].techniques` stores names, so edits/deletes never cascade into history. YouTube IDs are the standard 11 characters (`[A-Za-z0-9_-]{11}`). The oEmbed call is bounded at 5 s and receives a reconstructed `youtube.com/watch?v=<id>` URL, never the raw user input (SSRF-safe). No CSP exists today, so `img-src i.ytimg.com` and `frame-src youtube-nocookie.com` are not required yet.
 
@@ -46,7 +47,7 @@
 ## Phase 4: Creation, edit and delete UI
 
 - [x] Restore `src/components/ui/tabs.tsx` from commit `1e80d19^` and run `pnpm add @radix-ui/react-tabs`; no other UI component is added.
-- [x] Create `src/features/training/video-thumbnail.tsx` exporting `VideoThumbnail({ videoId, alt })`, which renders the 16:9 image starting at `maxresdefault`, advances to `sddefault` then `hqdefault` on `onError`, and finally renders the muted icon tile; reset the variant when `videoId` changes.
+- [x] Create `src/features/training/video-thumbnail.tsx` exporting `VideoThumbnail({ videoId, alt })`, which renders the always-available `vi_webp/<id>/hqdefault.webp` image inside the 16:9 container; no per-image fallback state.
 - [x] Create `src/features/training/technique-form-dialog.tsx` with tabs "Datos" and "Videos": Datos holds name, category and position (free text with `datalist` suggestions from existing values), status (create mode only, default "Por aprender"), description and a steps textarea split on newlines (trimmed, empty lines dropped, max 20); Videos holds the URL input plus "Añadir video", the preview list with `VideoThumbnail`, and a "Quitar" button per item.
 - [x] Enforce video rules in the form: `parseYouTubeVideoId` failure shows "Enlace de YouTube no válido", a repeated ID shows "Ese video ya está vinculado", and an 11th video shows "Máximo 10 videos por técnica"; adding clears the input. No reorder or cover control is rendered.
 - [x] On submit, auto-add a non-empty pending URL first (switching to the Videos tab on failure), then enrich only videos whose title is empty or `"Video de YouTube"` with `Promise.allSettled` calls to `fetchVideoTitle`, keep the empty title on failure, and then call `createTechnique` or `updateTechnique`. Disable the submit button while pending.
@@ -62,7 +63,7 @@
 - [x] Add the video list to the detail dialog: a grid of thumbnail-and-title buttons; clicking one replaces the grid with an inline `youtube-nocookie.com/embed/<id>?autoplay=1&rel=0` iframe (accessible `title`, `allowFullScreen`, `loading="lazy"`), a "Volver a la lista" control and an "Abrir en YouTube" link; reset the player when the dialog closes or the technique changes.
 - [x] Add the CSS needed for the new media states: `.technique-media-fallback`, `.video-grid`, `.video-card`, `.video-player` and `.video-empty`, matching the existing tokens, 6 px radii and the responsive rules around the current `.technique-photo` blocks.
 - [x] Delete `src/assets/dojo-training.asset.json` and confirm no import remains.
-- [x] **Gate:** `/` and `/techniques` show `maxresdefault` thumbnails for linked videos; a video without a maxres thumbnail (`jNQXAC9IVRw`) falls back to `hqdefault`; a technique without videos shows the icon tile with no broken image; the dialog player loads from `youtube-nocookie.com` and "Abrir en YouTube" opens the watch URL.
+- [x] **Gate:** `/` and `/techniques` show `hqdefault.webp` thumbnails for linked videos (including `C8JN6v1MT3U`, which has no maxres); a technique without videos shows the icon tile with no broken image; the dialog player loads from `youtube-nocookie.com` and "Abrir en YouTube" opens the watch URL.
 
 ## Phase 6: Progress tree, docs and full verification
 
