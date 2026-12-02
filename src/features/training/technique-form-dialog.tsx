@@ -161,7 +161,7 @@ export function TechniqueFormDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent>
+      <DialogContent className="technique-dialog">
         <DialogHeader>
           <DialogTitle>
             {confirmingDelete ? "Eliminar técnica" : isEdit ? "Editar técnica" : "Nueva técnica"}
