@@ -42,13 +42,13 @@ function Progress() {
         <div className="tree-stem" />
         <div className="skill-branches">
           {[
-            [2, 4, 1],
-            [3, 0, 5],
+            [3, 5, 2],
+            [4, 1, 6],
           ].map((ids, col) => (
             <div className="skill-column" key={col}>
               <h4>{col === 0 ? "DEFENSA Y CONTROL" : "GUARDIA Y ATAQUES"}</h4>
               {ids.map((id, i) => {
-                const t = techniques[id];
+                const t = techniques.find((technique) => technique.id === id);
                 if (!t) return null;
                 return (
                   <div key={t.id}>
