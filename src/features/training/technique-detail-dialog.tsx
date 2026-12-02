@@ -47,7 +47,7 @@ export function TechniqueDetailDialog({
         if (!value) setPlayingId(null);
       }}
     >
-      <DialogContent>
+      <DialogContent className="technique-dialog">
         <DialogHeader>
           <DialogTitle>{technique?.name}</DialogTitle>
           <DialogDescription>
