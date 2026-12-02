@@ -37,7 +37,7 @@ The build command and publish directory live in `netlify.toml`.
 
 There are no accounts, analytics SDKs or tracking cookies. A random profile ID lives in an
 HTTP-only cookie and the training data is stored per profile in Netlify Blobs. Feedback is sent
-to a separate Netlify Blobs store with no third-party tracking; Netlify Analytics is not enabled.
+to a separate Netlify Blobs store; Netlify Analytics is not enabled.
 Clearing cookies starts a fresh anonymous profile with the example data.
 
 ## Built with
