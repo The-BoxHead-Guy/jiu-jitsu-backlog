@@ -43,10 +43,11 @@ describe("parseYouTubeVideoId", () => {
 });
 
 describe("YouTube URLs", () => {
-  it("builds the thumbnail variants", () => {
-    expect(youTubeThumbnailUrl(ID)).toBe(`https://i.ytimg.com/vi/${ID}/maxresdefault.jpg`);
-    expect(youTubeThumbnailUrl(ID, "sddefault")).toBe(`https://i.ytimg.com/vi/${ID}/sddefault.jpg`);
-    expect(youTubeThumbnailUrl(ID, "hqdefault")).toBe(`https://i.ytimg.com/vi/${ID}/hqdefault.jpg`);
+  it("builds the thumbnail URLs", () => {
+    expect(youTubeThumbnailUrl(ID)).toBe(`https://i.ytimg.com/vi_webp/${ID}/hqdefault.webp`);
+    expect(youTubeThumbnailUrl(ID, "mqdefault")).toBe(
+      `https://i.ytimg.com/vi_webp/${ID}/mqdefault.webp`,
+    );
   });
 
   it("builds the watch and embed URLs", () => {
