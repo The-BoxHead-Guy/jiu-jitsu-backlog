@@ -29,26 +29,16 @@ import {
   weeklyMinutes,
 } from "@/features/training/stats";
 import { formatShortDate, formatWeekdayDate, relativeDateLabel, todayISO } from "@/lib/dates";
-import photo from "@/assets/dojo-training.asset.json";
 
 const WEEKDAY_LABELS = ["L", "M", "X", "J", "V", "S", "D"];
 const WEEKLY_GOAL = 4;
 
 export const Route = createFileRoute("/")({
-  head: () => ({
-    ...pageHead(
+  head: () =>
+    pageHead(
       "Mi dashboard",
       "Tu diario de jiu-jitsu: técnicas, entrenamientos y progreso en un solo lugar.",
     ),
-    meta: [
-      ...pageHead(
-        "Mi dashboard",
-        "Tu diario de jiu-jitsu: técnicas, entrenamientos y progreso en un solo lugar.",
-      ).meta,
-      { property: "og:image", content: photo.url },
-      { name: "twitter:image", content: photo.url },
-    ],
-  }),
   component: Dashboard,
 });
 
@@ -92,7 +82,6 @@ function Dashboard() {
         </div>
       </PageHeading>
       <section className="hero-training">
-        <img src={photo.url} alt="Dos atletas de jiu-jitsu entrenan guardia en un dojo" />
         <div className="hero-gradient" />
         <div className="hero-content">
           <div className="hero-eyebrow">
@@ -183,11 +172,10 @@ function Dashboard() {
             </Link>
           </div>
           <div className="technique-preview-grid">
-            {techniques.slice(0, 2).map((t, i) => (
+            {techniques.slice(0, 2).map((t) => (
               <TechniqueCard
                 key={t.id}
                 technique={t}
-                index={i}
                 onClick={() => navigate({ to: "/techniques", search: { q: t.name } })}
               />
             ))}
