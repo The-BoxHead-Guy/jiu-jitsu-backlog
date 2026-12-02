@@ -1094,7 +1094,9 @@
   gap: 20px;
 }
 .library-grid .technique-photo {
-  height: 165px;
+  height: auto;
+  min-height: 12rem;
+  aspect-ratio: 16 / 9;
 }
 .library-grid .technique-card h3 {
   font-size: 13px;
@@ -1834,9 +1836,6 @@ td {
   .library-grid {
     gap: 13px;
   }
-  .library-grid .technique-photo {
-    height: 120px;
-  }
 }
 @media (max-width: 640px) {
   .sidebar {
@@ -1985,7 +1984,7 @@ td {
     padding: 30px 18px 22px;
   }
   .library-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1fr);
     gap: 11px;
   }
   .library-grid .technique-card-body {
@@ -1993,9 +1992,6 @@ td {
   }
   .library-grid .technique-card h3 {
     font-size: 11px;
-  }
-  .library-grid .technique-photo {
-    height: 110px;
   }
   .filter-search {
     max-width: 100%;
