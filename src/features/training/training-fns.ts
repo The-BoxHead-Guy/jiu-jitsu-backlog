@@ -1,7 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { getCookie, setCookie } from "@tanstack/react-start/server";
 
-import { events, initialTechniques } from "./data";
+import { events } from "./data";
 import { trainingStateSchema, type TrainingState } from "./repository";
 
 export const PROFILE_COOKIE = "jjb_profile";
@@ -9,7 +9,6 @@ export const PROFILE_ID_PATTERN =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const PROFILE_MAX_AGE_SECONDS = 60 * 60 * 24 * 365;
 
-const knownTechniqueIds = new Set(initialTechniques.map((technique) => technique.id));
 const knownEventIds = new Set(events.map((event) => event.id));
 
 function ensureProfileId(): string {
@@ -27,11 +26,8 @@ function ensureProfileId(): string {
   return profileId;
 }
 
-function hasKnownIds(state: TrainingState): boolean {
-  return (
-    state.techniques.every((technique) => knownTechniqueIds.has(technique.id)) &&
-    state.joined.every((id) => knownEventIds.has(id))
-  );
+function hasKnownEventIds(state: TrainingState): boolean {
+  return state.joined.every((id) => knownEventIds.has(id));
 }
 
 export const getTrainingState = createServerFn({ method: "GET" }).handler(async () => {
@@ -46,7 +42,7 @@ export const saveTrainingState = createServerFn({ method: "POST" })
   .validator((input: unknown) => trainingStateSchema.parse(input))
   .handler(async ({ data }): Promise<SaveTrainingResult> => {
     const profileId = ensureProfileId();
-    if (!hasKnownIds(data)) return { ok: false, error: "invalid_ids" };
+    if (!hasKnownEventIds(data)) return { ok: false, error: "invalid_ids" };
 
     try {
       const { blobTrainingRepository } = await import("@/server/training-repository");
