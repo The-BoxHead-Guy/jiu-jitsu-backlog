@@ -5,12 +5,23 @@ import { seedState, type TrainingRepository, type TrainingState } from "./reposi
 import { TrainingProvider, useTraining } from "./store";
 
 function Probe() {
-  const { sessions, joined, saveStatus, addSession } = useTraining();
+  const {
+    sessions,
+    joined,
+    saveStatus,
+    addSession,
+    techniques,
+    createTechnique,
+    updateTechnique,
+    deleteTechnique,
+  } = useTraining();
   return (
     <>
       <span data-testid="sessions">{sessions.length}</span>
       <span data-testid="joined">{joined.length}</span>
       <span data-testid="status">{saveStatus}</span>
+      <span data-testid="techniques">{techniques.length}</span>
+      <span data-testid="last-technique">{techniques.at(-1)?.name ?? ""}</span>
       <button
         onClick={() =>
           addSession({
@@ -25,6 +36,36 @@ function Probe() {
       >
         add
       </button>
+      <button
+        onClick={() =>
+          createTechnique({
+            name: "Nueva técnica",
+            category: "Sumisión",
+            position: "Guardia cerrada",
+            status: "Por aprender",
+            description: "",
+            steps: [],
+            videos: [{ id: "dQw4w9WgXcQ", title: "" }],
+          })
+        }
+      >
+        create
+      </button>
+      <button
+        onClick={() =>
+          updateTechnique(7, {
+            name: "Editada",
+            category: "Sumisión",
+            position: "Guardia cerrada",
+            description: "",
+            steps: [],
+            videos: [],
+          })
+        }
+      >
+        update
+      </button>
+      <button onClick={() => deleteTechnique(7)}>delete</button>
     </>
   );
 }
@@ -68,5 +109,38 @@ describe("TrainingProvider", () => {
     expect(saved?.sessions).toHaveLength(6);
     expect(saved?.sessions[0]?.title).toBe("Sesión de prueba");
     await waitFor(() => expect(screen.getByTestId("status")).toHaveTextContent("idle"));
+  });
+
+  it("creates, updates and deletes a technique through the repository", async () => {
+    const { repository, save } = createRepository(seedState());
+
+    render(
+      <TrainingProvider repository={repository}>
+        <Probe />
+      </TrainingProvider>,
+    );
+
+    await waitFor(() => expect(screen.getByTestId("techniques")).toHaveTextContent("6"));
+
+    fireEvent.click(screen.getByRole("button", { name: "create" }));
+    await waitFor(() => expect(save).toHaveBeenCalledTimes(1));
+    const created = save.mock.calls[0]?.[1].techniques.at(-1);
+    expect(created).toMatchObject({
+      id: 7,
+      name: "Nueva técnica",
+      progress: 0,
+      sessions: 0,
+      videos: [{ id: "dQw4w9WgXcQ", title: "" }],
+    });
+
+    fireEvent.click(screen.getByRole("button", { name: "update" }));
+    await waitFor(() => expect(save).toHaveBeenCalledTimes(2));
+    const updated = save.mock.calls[1]?.[1].techniques.at(-1);
+    expect(updated).toMatchObject({ id: 7, name: "Editada", progress: 0, sessions: 0 });
+
+    fireEvent.click(screen.getByRole("button", { name: "delete" }));
+    await waitFor(() => expect(save).toHaveBeenCalledTimes(3));
+    const deleted = save.mock.calls[2]?.[1].techniques;
+    expect(deleted?.some((technique) => technique.id === 7)).toBe(false);
   });
 });
