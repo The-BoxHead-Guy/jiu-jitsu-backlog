@@ -1,5 +1,10 @@
 import { daysAgoISO, parseLocalDate, todayISO } from "@/lib/dates";
 
+export type TechniqueVideo = {
+  id: string;
+  title: string;
+};
+
 export type Technique = {
   id: number;
   name: string;
@@ -10,7 +15,16 @@ export type Technique = {
   sessions: number;
   description: string;
   steps: string[];
+  videos: TechniqueVideo[];
 };
+
+export type TechniqueDraft = Pick<
+  Technique,
+  "name" | "category" | "position" | "status" | "description" | "steps" | "videos"
+>;
+
+export type TechniqueEdit = Omit<TechniqueDraft, "status">;
+
 export const initialTechniques: Technique[] = [
   {
     id: 1,
@@ -27,6 +41,7 @@ export const initialTechniques: Technique[] = [
       "Pasa una pierna sobre el hombro y controla la cabeza.",
       "Ajusta el ángulo, cierra la figura y aplica presión de forma gradual.",
     ],
+    videos: [],
   },
   {
     id: 2,
@@ -43,6 +58,7 @@ export const initialTechniques: Technique[] = [
       "Fija el hombro y desliza la rodilla.",
       "Libera el pie y estabiliza el control lateral.",
     ],
+    videos: [],
   },
   {
     id: 3,
@@ -58,6 +74,7 @@ export const initialTechniques: Technique[] = [
       "Crea desequilibrio con el puente.",
       "Desplaza la cadera y recupera media guardia.",
     ],
+    videos: [],
   },
   {
     id: 4,
@@ -73,6 +90,7 @@ export const initialTechniques: Technique[] = [
       "Gira la cadera y pasa la pierna sobre la cabeza.",
       "Mantén las rodillas juntas y extiende con cuidado.",
     ],
+    videos: [],
   },
   {
     id: 5,
@@ -88,6 +106,7 @@ export const initialTechniques: Technique[] = [
       "Abre la guardia y coloca la espinilla en diagonal.",
       "Carga el peso del compañero y ejecuta el barrido.",
     ],
+    videos: [],
   },
   {
     id: 6,
@@ -103,6 +122,7 @@ export const initialTechniques: Technique[] = [
       "Practica la inversión con tu instructor.",
       "Conecta la transición con el control de espalda.",
     ],
+    videos: [],
   },
 ];
 export type Session = {

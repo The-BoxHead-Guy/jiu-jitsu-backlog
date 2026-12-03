@@ -1,6 +1,7 @@
 ## Prototype architecture
 - Keep fictional training records and pure filtering logic in `src/features/training/data.ts` so all prototype screens share consistent data.
 - Keep the client store in React context and write every mutation through the `TrainingRepository` seam to the anonymous, cookie-scoped Netlify Blobs profile; do not imply real accounts, cross-device sync, or external sharing.
+- Technique videos store the YouTube ID plus a cached title; thumbnails use YouTube's `vi_webp/<id>/hqdefault.webp` and titles are fetched server-side at save time.
 
 - Mount the conceptual Three.js movement study only on the client-only study route; keep per-frame transforms in refs and state its instructional limitations.
 

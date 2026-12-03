@@ -9,7 +9,7 @@ import {
   type ReactNode,
 } from "react";
 
-import type { Session, Technique } from "./data";
+import type { Session, Technique, TechniqueDraft, TechniqueEdit } from "./data";
 import {
   seedState,
   type GamePlan,
@@ -25,6 +25,9 @@ type TrainingStore = {
   sessions: Session[];
   review: (id: number) => void;
   addSession: (session: Omit<Session, "id">) => void;
+  createTechnique: (draft: TechniqueDraft) => number;
+  updateTechnique: (id: number, edit: TechniqueEdit) => void;
+  deleteTechnique: (id: number) => void;
   joined: number[];
   toggleEvent: (id: number) => void;
   gamePlan: GamePlan;
@@ -129,6 +132,26 @@ export function TrainingProvider({
             { ...session, id: Math.max(0, ...current.sessions.map((item) => item.id)) + 1 },
             ...current.sessions,
           ],
+        })),
+      createTechnique: (draft) => {
+        const id = Math.max(0, ...stateRef.current.techniques.map((item) => item.id)) + 1;
+        commit((current) => ({
+          ...current,
+          techniques: [...current.techniques, { ...draft, id, progress: 0, sessions: 0 }],
+        }));
+        return id;
+      },
+      updateTechnique: (id, edit) =>
+        commit((current) => ({
+          ...current,
+          techniques: current.techniques.map((technique) =>
+            technique.id === id ? { ...technique, ...edit } : technique,
+          ),
+        })),
+      deleteTechnique: (id) =>
+        commit((current) => ({
+          ...current,
+          techniques: current.techniques.filter((technique) => technique.id !== id),
         })),
       toggleEvent: (id) =>
         commit((current) => ({

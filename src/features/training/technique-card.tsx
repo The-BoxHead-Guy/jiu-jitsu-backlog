@@ -1,6 +1,8 @@
-import { Play, Layers } from "lucide-react";
-import photo from "@/assets/dojo-training.asset.json";
+import { Play, Layers, Video } from "lucide-react";
+
 import type { Technique } from "./data";
+import { VideoThumbnail } from "./video-thumbnail";
+
 export function StatusBadge({ status }: { status: Technique["status"] }) {
   return (
     <span
@@ -10,23 +12,31 @@ export function StatusBadge({ status }: { status: Technique["status"] }) {
     </span>
   );
 }
+
 export function TechniqueCard({
   technique: t,
   onClick,
-  index = 0,
 }: {
   technique: Technique;
   onClick: () => void;
-  index?: number;
 }) {
+  const cover = t.videos[0];
   return (
     <button type="button" className="technique-card" onClick={onClick}>
-      <div className={`technique-photo ${index % 2 === 0 ? "photo-one" : "photo-two"}`}>
-        <img src={photo.url} alt="Atletas practicando jiu-jitsu en el tatami" />
+      <div className="technique-photo">
+        {cover ? (
+          <VideoThumbnail videoId={cover.id} alt="" />
+        ) : (
+          <span className="technique-media-fallback" aria-hidden="true">
+            <Video />
+          </span>
+        )}
         <span className="photo-tag">{t.category}</span>
-        <span className="photo-play">
-          <Play size={10} fill="currentColor" />
-        </span>
+        {cover && (
+          <span className="photo-play">
+            <Play size={10} fill="currentColor" />
+          </span>
+        )}
       </div>
       <div className="technique-card-body">
         <StatusBadge status={t.status} />

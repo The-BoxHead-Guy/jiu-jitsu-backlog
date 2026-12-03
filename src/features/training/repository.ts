@@ -4,6 +4,11 @@ import { buildInitialSessions, initialTechniques, type Technique } from "./data"
 
 const techniqueStatusSchema = z.enum(["Dominada", "En práctica", "Por aprender"]);
 
+export const techniqueVideoSchema = z.object({
+  id: z.string().regex(/^[A-Za-z0-9_-]{11}$/),
+  title: z.string().trim().max(200).default(""),
+});
+
 export const techniqueSchema = z.object({
   id: z.number().int().nonnegative(),
   name: z.string().trim().min(1).max(120),
@@ -14,6 +19,7 @@ export const techniqueSchema = z.object({
   sessions: z.number().int().min(0).max(100_000),
   description: z.string().max(2_000),
   steps: z.array(z.string().max(500)).max(20),
+  videos: z.array(techniqueVideoSchema).max(10).default([]),
 });
 
 export const sessionSchema = z.object({
@@ -57,7 +63,11 @@ export function emptyGamePlan(): GamePlan {
 }
 
 function cloneTechnique(technique: Technique): Technique {
-  return { ...technique, steps: [...technique.steps] };
+  return {
+    ...technique,
+    steps: [...technique.steps],
+    videos: technique.videos.map((video) => ({ ...video })),
+  };
 }
 
 /** First-run state for a profile that has never been saved. */
