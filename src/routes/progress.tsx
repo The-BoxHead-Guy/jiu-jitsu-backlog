@@ -26,10 +26,10 @@ function Progress() {
           <i className="legend-dot" /> Dominada
         </span>
         <span>
-          <i className="legend-dot practice" /> En práctica
+          <i className="legend-dot is-practice" /> En práctica
         </span>
         <span>
-          <i className="legend-dot locked" /> Por aprender
+          <i className="legend-dot is-locked" /> Por aprender
         </span>
         <span>Ruta orientativa · no es un requisito de graduación</span>
       </div>
@@ -56,7 +56,7 @@ function Progress() {
                     <Link
                       to="/techniques"
                       search={{ q: t.name }}
-                      className={`skill-node ${t.status === "Dominada" ? "mastered" : t.status === "Por aprender" ? "waiting" : ""}`}
+                      className={`skill-node ${t.status === "Dominada" ? "is-mastered" : t.status === "Por aprender" ? "is-waiting" : ""}`}
                     >
                       {t.status === "Dominada" ? (
                         <CheckCircle2 size={20} />
