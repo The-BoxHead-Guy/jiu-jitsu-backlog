@@ -5,6 +5,12 @@
 
 - Mount the conceptual Three.js movement study only on the client-only study route; keep per-frame transforms in refs and state its instructional limitations.
 
+## Mobile-first design
+
+All styling lives in `src/styles.css`, uses `rem` units, and is written mobile-first with `min-width` breakpoints at 40rem/48rem/64rem/80rem. Below 40rem the sidebar is replaced by a fixed bottom tab bar.
+
+Read `docs/agents/css-conventions.md` before adding or changing styles. It covers the type scale, spacing and radius steps, BEM naming, the `is-` state convention, the native-behavior checklist, and the CSS review checklist.
+
 ## Agent skills
 
 ### Issue tracker
