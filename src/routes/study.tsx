@@ -55,14 +55,14 @@ function Study() {
           <div className="filter-tabs">
             <Button
               variant="ghost"
-              className={speed === 1 ? "selected" : ""}
+              className={speed === 1 ? "is-selected" : ""}
               onClick={() => setSpeed(1)}
             >
               Normal
             </Button>
             <Button
               variant="ghost"
-              className={speed === 0.25 ? "selected" : ""}
+              className={speed === 0.25 ? "is-selected" : ""}
               onClick={() => setSpeed(0.25)}
             >
               Cámara lenta · 0.25×
