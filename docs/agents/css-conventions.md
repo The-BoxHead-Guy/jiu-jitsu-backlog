@@ -17,17 +17,17 @@ readable and keep every screen usable on a phone.
 
 Use the Tailwind-derived scale, expressed in `rem`:
 
-| Token | Size |
-| --- | --- |
-| `text-xs` | `0.75rem` |
-| `text-sm` | `0.875rem` |
-| `text-base` | `1rem` |
-| `text-lg` | `1.125rem` |
-| `text-xl` | `1.25rem` |
-| `text-2xl` | `1.5rem` |
-| `text-3xl` | `1.875rem` |
-| `text-4xl` | `2.25rem` |
-| `text-5xl` | `3rem` |
+| Token       | Size       |
+| ----------- | ---------- |
+| `text-xs`   | `0.75rem`  |
+| `text-sm`   | `0.875rem` |
+| `text-base` | `1rem`     |
+| `text-lg`   | `1.125rem` |
+| `text-xl`   | `1.25rem`  |
+| `text-2xl`  | `1.5rem`   |
+| `text-3xl`  | `1.875rem` |
+| `text-4xl`  | `2.25rem`  |
+| `text-5xl`  | `3rem`     |
 
 Never go below `0.75rem`. Do not add a custom scale: pick the nearest token.
 Uppercase eyebrow/badge labels may stay at `0.75rem` but need enough
@@ -42,19 +42,20 @@ Round odd values to the nearest step instead of inventing new ones.
 
 Radii come from the theme tokens: `--radius-sm` (0.25rem), `--radius-md`
 (0.375rem), `--radius-lg` (0.5rem), `--radius-xl` (0.5rem). Do not hard-code a
-radius.
+radius. The only exceptions are `border-radius: 0` for a deliberately square
+element and `border-radius: 50%` for an exact circle.
 
 ## Breakpoints and mobile-first CSS
 
 Write the base rules for the smallest screen, then add `min-width` queries:
 
-| Breakpoint | Width | Meaning |
-| --- | --- | --- |
-| base | < 40rem | phone |
-| `40rem` | 640px | large phone / small tablet |
-| `48rem` | 768px | tablet |
-| `64rem` | 1024px | laptop |
-| `80rem` | 1280px | desktop |
+| Breakpoint | Width   | Meaning                    |
+| ---------- | ------- | -------------------------- |
+| base       | < 40rem | phone                      |
+| `40rem`    | 640px   | large phone / small tablet |
+| `48rem`    | 768px   | tablet                     |
+| `64rem`    | 1024px  | laptop                     |
+| `80rem`    | 1280px  | desktop                    |
 
 - Do not use `max-width` queries. Replace them with a `min-width` override.
 - Grids start as one column. Add columns only at a breakpoint:
@@ -77,11 +78,12 @@ Write the base rules for the smallest screen, then add `min-width` queries:
   `.is-positive`, `.is-mastered`, `.is-waiting`, `.is-practice`, `.is-locked`.
 - Do not use bare ad-hoc words such as `selected`, `current`, `mastered`,
   `waiting`, `positive`. Add any new state class here before using it.
-- Prefer semantic classes over Tailwind utilities in route markup. Utilities are
-  allowed only for layout glue that has no reusable meaning, and should stay
-  rare. Current intentional uses: `text-muted-foreground` (muted inline text),
-  `mx-auto mb-4` (centered empty-state icon), `mt-2 text-sm` (root error copy)
-  and `flex items-center justify-between` (search-results row).
+- Colour variants that are not states use a BEM modifier, not `is-`: for example
+  `.belt-mark--white`, `.belt-mark--blue`, `.belt-mark--purple`.
+- Class names are English, even when the visible copy is Spanish.
+- Semantic classes are the default in `src/styles.css`. Tailwind utilities are
+  fine for layout and typography in route markup, and shadcn components ship
+  with them; prefer a semantic class for anything reused or stateful.
 - Inline `style` is only for data-driven values that cannot be expressed in CSS
   (for example a progress bar width). Pass them as a CSS custom property, not as
   a layout property: `style={{ "--bar-height": "42%" }}`.
