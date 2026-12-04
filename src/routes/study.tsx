@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { PageHeading } from "@/features/training/shell";
 import { pageHead } from "@/features/training/meta";
 import StudyScene from "@/features/training/study-scene";
+import { selectedClass } from "@/lib/utils";
 export const Route = createFileRoute("/study")({
   ssr: false,
   head: () =>
@@ -53,16 +54,12 @@ function Study() {
             <RotateCcw />
           </Button>
           <div className="filter-tabs">
-            <Button
-              variant="ghost"
-              className={speed === 1 ? "is-selected" : ""}
-              onClick={() => setSpeed(1)}
-            >
+            <Button variant="ghost" className={selectedClass(speed, 1)} onClick={() => setSpeed(1)}>
               Normal
             </Button>
             <Button
               variant="ghost"
-              className={speed === 0.25 ? "is-selected" : ""}
+              className={selectedClass(speed, 0.25)}
               onClick={() => setSpeed(0.25)}
             >
               Cámara lenta · 0.25×
