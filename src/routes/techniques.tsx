@@ -83,7 +83,7 @@ function Techniques() {
                 <Button
                   key={f}
                   variant="ghost"
-                  className={filter === f ? "selected" : ""}
+                  className={filter === f ? "is-selected" : ""}
                   onClick={() => setFilter(f)}
                 >
                   {f === "Dominada" ? "Dominadas" : f}
