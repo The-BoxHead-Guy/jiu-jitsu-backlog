@@ -5,6 +5,19 @@ import { PageHeading } from "@/features/training/shell";
 import { students } from "@/features/training/data";
 import { pageHead } from "@/features/training/meta";
 import { Button } from "@/components/ui/button";
+import { selectedClass } from "@/lib/utils";
+
+const BELT_TONES: Record<string, string> = {
+  Blanco: "white",
+  Azul: "blue",
+  Morado: "purple",
+};
+
+function beltMarkClass(belt: string): string {
+  const tone = BELT_TONES[belt];
+  return tone ? `belt-mark belt-mark--${tone}` : "belt-mark";
+}
+
 export const Route = createFileRoute("/academy")({
   head: () =>
     pageHead(
@@ -78,7 +91,7 @@ function Academy() {
             <Button
               variant="ghost"
               key={b}
-              className={belt === b ? "is-selected" : ""}
+              className={selectedClass(belt, b)}
               onClick={() => setBelt(b)}
             >
               {b}
@@ -110,7 +123,7 @@ function Academy() {
                     </div>
                   </td>
                   <td>
-                    <span className={`belt-mark is-${s.belt.toLowerCase()}`} />
+                    <span className={beltMarkClass(s.belt)} />
                     {s.belt}
                   </td>
                   <td className="attendance">{s.attendance}%</td>
