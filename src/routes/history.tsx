@@ -7,6 +7,7 @@ import { pageHead } from "@/features/training/meta";
 import { filterSessions } from "@/features/training/data";
 import { formatLongDate } from "@/lib/dates";
 import { Button } from "@/components/ui/button";
+import { selectedClass } from "@/lib/utils";
 export const Route = createFileRoute("/history")({
   head: () =>
     pageHead(
@@ -36,7 +37,7 @@ function History() {
             <Button
               key={m}
               variant="ghost"
-              className={months === m ? "is-selected" : ""}
+              className={selectedClass(months, m)}
               onClick={() => setMonths(m)}
             >
               {m === 1 ? "Este mes" : `Últimos ${m} meses`}
