@@ -209,7 +209,7 @@ export default function StudyScene({
           maxPolarAngle={Math.PI / 2.2}
         />
       </Canvas>
-      <span className="badge waiting viewer-tag">DIAGRAMA CONCEPTUAL · SALIDA DE CADERA</span>
+      <span className="badge is-waiting viewer-tag">DIAGRAMA CONCEPTUAL · SALIDA DE CADERA</span>
     </div>
   );
 }
