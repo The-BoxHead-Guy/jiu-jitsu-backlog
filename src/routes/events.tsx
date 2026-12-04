@@ -43,7 +43,7 @@ function Events() {
             <Button
               key={f}
               variant="ghost"
-              className={filter === f ? "selected" : ""}
+              className={filter === f ? "is-selected" : ""}
               onClick={() => setFilter(f)}
             >
               {f}
@@ -66,7 +66,7 @@ function Events() {
                   <small>{e.month}</small>
                   <strong>{e.day}</strong>
                 </span>
-                <span className="badge mastered">{e.type}</span>
+                <span className="badge is-mastered">{e.type}</span>
               </header>
               <h3>{e.title}</h3>
               <div className="event-detail">
