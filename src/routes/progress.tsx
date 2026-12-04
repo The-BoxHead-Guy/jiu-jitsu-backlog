@@ -3,6 +3,7 @@ import { GitBranch, CheckCircle2, LockKeyhole, CircleDashed } from "lucide-react
 import { PageHeading } from "@/features/training/shell";
 import { useTraining } from "@/features/training/store";
 import { StatusBadge } from "@/features/training/technique-card";
+import { techniqueStatusClass } from "@/features/training/technique-status";
 import { pageHead } from "@/features/training/meta";
 export const Route = createFileRoute("/progress")({
   head: () =>
@@ -56,7 +57,7 @@ function Progress() {
                     <Link
                       to="/techniques"
                       search={{ q: t.name }}
-                      className={`skill-node ${t.status === "Dominada" ? "is-mastered" : t.status === "Por aprender" ? "is-waiting" : ""}`}
+                      className={`skill-node ${techniqueStatusClass(t.status)}`}
                     >
                       {t.status === "Dominada" ? (
                         <CheckCircle2 size={20} />
