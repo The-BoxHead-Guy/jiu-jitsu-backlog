@@ -32,11 +32,11 @@ import { useTraining } from "./store";
 import { submitFeedback } from "@/features/feedback/feedback-fns";
 import { todayISO } from "@/lib/dates";
 const navigation = [
-  { to: "/", label: "Mi dashboard", icon: LayoutDashboard },
-  { to: "/techniques", label: "Mis técnicas", icon: BookOpen },
-  { to: "/progress", label: "Árbol de habilidades", icon: GitBranch },
-  { to: "/history", label: "Historial de entrenos", icon: History },
-  { to: "/game-plan", label: "Plan de juego", icon: Swords },
+  { to: "/", label: "Mi dashboard", shortLabel: "Inicio", icon: LayoutDashboard },
+  { to: "/techniques", label: "Mis técnicas", shortLabel: "Técnicas", icon: BookOpen },
+  { to: "/progress", label: "Árbol de habilidades", shortLabel: "Árbol", icon: GitBranch },
+  { to: "/history", label: "Historial de entrenos", shortLabel: "Historial", icon: History },
+  { to: "/game-plan", label: "Plan de juego", shortLabel: "Plan", icon: Swords },
 ] as const;
 const community = [
   { to: "/academy", label: "Mi academia", icon: Users },
@@ -259,14 +259,6 @@ export function AppShell({ children }: { children: ReactNode }) {
     </div>
   );
 }
-const TAB_LABELS: Record<string, string> = {
-  "/": "Inicio",
-  "/techniques": "Técnicas",
-  "/progress": "Árbol",
-  "/history": "Historial",
-  "/game-plan": "Plan",
-};
-
 function MobileTabBar({ path }: { path: string }) {
   const [moreOpen, setMoreOpen] = useState(false);
   const communityActive = community.some((n) => n.to === path);
@@ -300,7 +292,7 @@ function MobileTabBar({ path }: { path: string }) {
             aria-current={path === n.to ? "page" : undefined}
           >
             <n.icon size={20} />
-            <span>{TAB_LABELS[n.to]}</span>
+            <span>{n.shortLabel}</span>
           </Link>
         ))}
         <button
