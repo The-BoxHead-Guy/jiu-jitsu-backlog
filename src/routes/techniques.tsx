@@ -10,6 +10,7 @@ import { TechniqueFormDialog } from "@/features/training/technique-form-dialog";
 import { pageHead } from "@/features/training/meta";
 import { Button } from "@/components/ui/button";
 import type { Technique } from "@/features/training/data";
+import { selectedClass } from "@/lib/utils";
 
 export const Route = createFileRoute("/techniques")({
   validateSearch: (s: Record<string, unknown>): { q?: string } =>
@@ -83,7 +84,7 @@ function Techniques() {
                 <Button
                   key={f}
                   variant="ghost"
-                  className={filter === f ? "selected" : ""}
+                  className={selectedClass(filter, f)}
                   onClick={() => setFilter(f)}
                 >
                   {f === "Dominada" ? "Dominadas" : f}

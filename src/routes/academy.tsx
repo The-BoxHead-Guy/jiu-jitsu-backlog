@@ -5,6 +5,19 @@ import { PageHeading } from "@/features/training/shell";
 import { students } from "@/features/training/data";
 import { pageHead } from "@/features/training/meta";
 import { Button } from "@/components/ui/button";
+import { selectedClass } from "@/lib/utils";
+
+const BELT_TONES: Record<string, string> = {
+  Blanco: "white",
+  Azul: "blue",
+  Morado: "purple",
+};
+
+function beltMarkClass(belt: string): string {
+  const tone = BELT_TONES[belt];
+  return tone ? `belt-mark belt-mark--${tone}` : "belt-mark";
+}
+
 export const Route = createFileRoute("/academy")({
   head: () =>
     pageHead(
@@ -35,7 +48,7 @@ function Academy() {
           <h2>Academia Arashi</h2>
           <p>Madrid, España · Profesor Rafael Santos · Cinturón negro</p>
         </div>
-        <span className="badge mastered">Academia de demostración</span>
+        <span className="badge is-mastered">Academia de demostración</span>
       </div>
       <div className="stats-grid">
         <article className="stat-card">
@@ -59,7 +72,7 @@ function Academy() {
               <span className="text-muted-foreground">%</span>
             </strong>
           </div>
-          <p className="stat-detail positive">Compromiso constante</p>
+          <p className="stat-detail is-positive">Compromiso constante</p>
         </article>
         <article className="stat-card">
           <div className="stat-label">
@@ -78,7 +91,7 @@ function Academy() {
             <Button
               variant="ghost"
               key={b}
-              className={belt === b ? "selected" : ""}
+              className={selectedClass(belt, b)}
               onClick={() => setBelt(b)}
             >
               {b}
@@ -110,7 +123,7 @@ function Academy() {
                     </div>
                   </td>
                   <td>
-                    <span className={`belt-mark ${s.belt.toLowerCase()}`} />
+                    <span className={beltMarkClass(s.belt)} />
                     {s.belt}
                   </td>
                   <td className="attendance">{s.attendance}%</td>

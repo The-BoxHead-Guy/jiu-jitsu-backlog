@@ -7,6 +7,7 @@ import { pageHead } from "@/features/training/meta";
 import { filterSessions } from "@/features/training/data";
 import { formatLongDate } from "@/lib/dates";
 import { Button } from "@/components/ui/button";
+import { selectedClass } from "@/lib/utils";
 export const Route = createFileRoute("/history")({
   head: () =>
     pageHead(
@@ -36,7 +37,7 @@ function History() {
             <Button
               key={m}
               variant="ghost"
-              className={months === m ? "selected" : ""}
+              className={selectedClass(months, m)}
               onClick={() => setMonths(m)}
             >
               {m === 1 ? "Este mes" : `Últimos ${m} meses`}
@@ -61,7 +62,7 @@ function History() {
                   {formatLongDate(s.date)} · {s.duration} minutos
                 </time>
               </div>
-              <span className="badge waiting">{s.type}</span>
+              <span className="badge is-waiting">{s.type}</span>
             </header>
             <p>{s.note || "Sin notas en esta sesión."}</p>
             <div className="technique-tags">

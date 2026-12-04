@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import type { CSSProperties } from "react";
 import {
   Plus,
   ArrowUpRight,
@@ -119,7 +120,7 @@ function Dashboard() {
             <strong>{techniques.length}</strong>
             <span>técnicas</span>
           </div>
-          <div className="stat-detail positive">
+          <div className="stat-detail is-positive">
             <TrendingUp /> {mastered} dominadas
           </div>
         </article>
@@ -132,7 +133,7 @@ function Dashboard() {
             <strong>{monthSessions.length}</strong>
             <span>sesiones</span>
           </div>
-          <div className={`stat-detail ${monthDelta >= 0 ? "positive" : ""}`}>
+          <div className={`stat-detail ${monthDelta >= 0 ? "is-positive" : ""}`}>
             <TrendingUp /> {monthDeltaLabel}
           </div>
         </article>
@@ -156,7 +157,7 @@ function Dashboard() {
             <strong>{streak}</strong>
             <span>{streak === 1 ? "semana seguida" : "semanas seguidas"}</span>
           </div>
-          <div className={`stat-detail ${streak > 0 ? "positive" : ""}`}>
+          <div className={`stat-detail ${streak > 0 ? "is-positive" : ""}`}>
             <Flame /> {streak > 0 ? "¡No pares ahora!" : "Registra un entreno esta semana"}
           </div>
         </article>
@@ -208,13 +209,15 @@ function Dashboard() {
               {weekMinutes.map((minutes, i) => (
                 <div key={i}>
                   <span
-                    className={`chart-bar ${i === 3 ? "current" : ""}`}
-                    style={{
-                      height:
-                        minutes === 0
-                          ? 0
-                          : `${Math.max(12, Math.round((minutes / weekMax) * 100))}%`,
-                    }}
+                    className={`chart-bar ${i === 3 ? "is-current" : ""}`}
+                    style={
+                      {
+                        "--bar-height":
+                          minutes === 0
+                            ? "0%"
+                            : `${Math.max(12, Math.round((minutes / weekMax) * 100))}%`,
+                      } as CSSProperties
+                    }
                   />
                   <small>{WEEKDAY_LABELS[i]}</small>
                 </div>

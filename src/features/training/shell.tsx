@@ -14,7 +14,7 @@ import {
   Search,
   Plus,
   X,
-  Menu,
+  MoreHorizontal,
   ArrowUpRight,
   Check,
   Command,
@@ -32,11 +32,11 @@ import { useTraining } from "./store";
 import { submitFeedback } from "@/features/feedback/feedback-fns";
 import { todayISO } from "@/lib/dates";
 const navigation = [
-  { to: "/", label: "Mi dashboard", icon: LayoutDashboard },
-  { to: "/techniques", label: "Mis técnicas", icon: BookOpen },
-  { to: "/progress", label: "Árbol de habilidades", icon: GitBranch },
-  { to: "/history", label: "Historial de entrenos", icon: History },
-  { to: "/game-plan", label: "Plan de juego", icon: Swords },
+  { to: "/", label: "Mi dashboard", shortLabel: "Inicio", icon: LayoutDashboard },
+  { to: "/techniques", label: "Mis técnicas", shortLabel: "Técnicas", icon: BookOpen },
+  { to: "/progress", label: "Árbol de habilidades", shortLabel: "Árbol", icon: GitBranch },
+  { to: "/history", label: "Historial de entrenos", shortLabel: "Historial", icon: History },
+  { to: "/game-plan", label: "Plan de juego", shortLabel: "Plan", icon: Swords },
 ] as const;
 const community = [
   { to: "/academy", label: "Mi academia", icon: Users },
@@ -60,7 +60,6 @@ export function Brand() {
 export function AppShell({ children }: { children: ReactNode }) {
   const path = useRouterState({ select: (s) => s.location.pathname });
   const { setSessionOpen } = useTraining();
-  const [mobile, setMobile] = useState(false);
   const [notifications, setNotifications] = useState(false);
   const [help, setHelp] = useState(false);
   const [feedbackOpen, setFeedbackOpen] = useState(false);
@@ -69,7 +68,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   const { techniques, saveStatus } = useTraining();
   return (
     <div className="app-shell">
-      <aside className={`sidebar ${mobile ? "sidebar-open" : ""}`}>
+      <aside className="sidebar">
         <Brand />
         <div className="workspace">
           <span className="academy-avatar">
@@ -85,11 +84,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         <nav>
           {navigation.map((n) => (
             <Button variant="ghost" asChild key={n.to}>
-              <Link
-                to={n.to}
-                className={`nav-link ${path === n.to ? "is-active" : ""}`}
-                onClick={() => setMobile(false)}
-              >
+              <Link to={n.to} className={`nav-link ${path === n.to ? "is-active" : ""}`}>
                 <n.icon size={18} />
                 <span>{n.label}</span>
                 {n.to === "/techniques" && <small>{techniques.length}</small>}
@@ -101,11 +96,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         <nav>
           {community.map((n) => (
             <Button variant="ghost" asChild key={n.to}>
-              <Link
-                to={n.to}
-                className={`nav-link ${path === n.to ? "is-active" : ""}`}
-                onClick={() => setMobile(false)}
-              >
+              <Link to={n.to} className={`nav-link ${path === n.to ? "is-active" : ""}`}>
                 <n.icon size={18} />
                 <span>{n.label}</span>
                 {n.to === "/events" && <i className="nav-dot" />}
@@ -143,19 +134,9 @@ export function AppShell({ children }: { children: ReactNode }) {
           </div>
         </div>
       </aside>
-      {mobile && <div className="mobile-scrim" onClick={() => setMobile(false)} />}
       <div className="main-shell">
         <header className="topbar">
           <div className="breadcrumb">
-            <Button
-              variant="ghost"
-              size="icon"
-              className="mobile-menu"
-              aria-label="Abrir menú"
-              onClick={() => setMobile(!mobile)}
-            >
-              <Menu />
-            </Button>
             <span>Mi espacio</span>
             <ChevronRight size={13} />
             <strong>
@@ -256,6 +237,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           </span>
         </footer>
       </div>
+      <MobileTabBar path={path} />
       <SessionDialog />
       <FeedbackDialog open={feedbackOpen} onOpenChange={setFeedbackOpen} />
       <Dialog open={help} onOpenChange={setHelp}>
@@ -277,6 +259,57 @@ export function AppShell({ children }: { children: ReactNode }) {
     </div>
   );
 }
+function MobileTabBar({ path }: { path: string }) {
+  const [moreOpen, setMoreOpen] = useState(false);
+  const communityActive = community.some((n) => n.to === path);
+  return (
+    <>
+      {moreOpen && (
+        <>
+          <div className="mobile-tabbar__scrim" onClick={() => setMoreOpen(false)} />
+          <div className="mobile-tabbar__sheet" role="menu" aria-label="Más secciones">
+            {community.map((n) => (
+              <Link
+                key={n.to}
+                to={n.to}
+                role="menuitem"
+                aria-current={path === n.to ? "page" : undefined}
+                onClick={() => setMoreOpen(false)}
+              >
+                <n.icon size={18} />
+                <span>{n.label}</span>
+              </Link>
+            ))}
+          </div>
+        </>
+      )}
+      <nav className="mobile-tabbar" aria-label="Navegación principal">
+        {navigation.map((n) => (
+          <Link
+            key={n.to}
+            to={n.to}
+            className="mobile-tabbar__item"
+            aria-current={path === n.to ? "page" : undefined}
+          >
+            <n.icon size={20} />
+            <span>{n.shortLabel}</span>
+          </Link>
+        ))}
+        <button
+          type="button"
+          className={`mobile-tabbar__item ${communityActive ? "is-active" : ""}`}
+          aria-expanded={moreOpen}
+          aria-haspopup="menu"
+          onClick={() => setMoreOpen((open) => !open)}
+        >
+          <MoreHorizontal size={20} />
+          <span>Más</span>
+        </button>
+      </nav>
+    </>
+  );
+}
+
 export function PageHeading({
   eyebrow,
   title,

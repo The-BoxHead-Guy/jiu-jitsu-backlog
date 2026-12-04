@@ -1,13 +1,12 @@
 import { Play, Layers, Video } from "lucide-react";
 
 import type { Technique } from "./data";
+import { techniqueStatusClass } from "./technique-status";
 import { VideoThumbnail } from "./video-thumbnail";
 
 export function StatusBadge({ status }: { status: Technique["status"] }) {
   return (
-    <span
-      className={`badge ${status === "Dominada" ? "mastered" : status === "Por aprender" ? "waiting" : ""}`}
-    >
+    <span className={`badge ${techniqueStatusClass(status)}`}>
       <span>●</span> {status}
     </span>
   );

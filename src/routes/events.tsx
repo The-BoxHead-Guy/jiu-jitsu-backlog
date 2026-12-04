@@ -6,6 +6,7 @@ import { events } from "@/features/training/data";
 import { useTraining } from "@/features/training/store";
 import { pageHead } from "@/features/training/meta";
 import { Button } from "@/components/ui/button";
+import { selectedClass } from "@/lib/utils";
 export const Route = createFileRoute("/events")({
   head: () =>
     pageHead(
@@ -43,7 +44,7 @@ function Events() {
             <Button
               key={f}
               variant="ghost"
-              className={filter === f ? "selected" : ""}
+              className={selectedClass(filter, f)}
               onClick={() => setFilter(f)}
             >
               {f}
@@ -66,7 +67,7 @@ function Events() {
                   <small>{e.month}</small>
                   <strong>{e.day}</strong>
                 </span>
-                <span className="badge mastered">{e.type}</span>
+                <span className="badge is-mastered">{e.type}</span>
               </header>
               <h3>{e.title}</h3>
               <div className="event-detail">
