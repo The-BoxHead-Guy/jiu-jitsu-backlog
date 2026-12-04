@@ -6,7 +6,7 @@ import { VideoThumbnail } from "./video-thumbnail";
 export function StatusBadge({ status }: { status: Technique["status"] }) {
   return (
     <span
-      className={`badge ${status === "Dominada" ? "mastered" : status === "Por aprender" ? "waiting" : ""}`}
+      className={`badge ${status === "Dominada" ? "is-mastered" : status === "Por aprender" ? "is-waiting" : ""}`}
     >
       <span>●</span> {status}
     </span>
