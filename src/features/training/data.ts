@@ -186,6 +186,55 @@ export function buildInitialSessions(today: Date = new Date()): Session[] {
 }
 
 export const initialSessions: Session[] = buildInitialSessions();
+
+export type BitacoraType = "Gi" | "No-Gi" | "Open mat";
+
+export type Bitacora = {
+  id: number;
+  date: string;
+  type: BitacoraType;
+  title: string;
+  body: string;
+};
+
+const guardiaCerradaNote = `Hoy trabajamos la guardia cerrada. La idea es cerrar el triangulo antes de que el rival se levante, controlando la postura desde el primer segundo.
+
+* Romper la postura tirando de la solapa y la manga
+* Abrir la guardia y subir la pierna por el hombro
+* Controlar la cabeza con la mano libre y cerrar el triangulo
+* Ajustar el angulo antes de apretar
+
+Fin del tronco. Si el rival esconde el brazo:
+
+1. Cambiar al armbar desde el mismo angulo
+2. Pasar a la omoplata si gira el cuerpo
+3. Volver a guardia y reiniciar el ataque`;
+
+export function buildInitialBitacoras(today: Date = new Date()): Bitacora[] {
+  const date = (daysAgo: number) => daysAgoISO(daysAgo, today);
+  return [
+    {
+      id: 1,
+      date: date(2),
+      type: "Gi",
+      title: "Guardia cerrada: tronco y bifurcación",
+      body: guardiaCerradaNote,
+    },
+    {
+      id: 2,
+      date: date(9),
+      type: "No-Gi",
+      title: "Pases y control lateral",
+      body: `Repasamos el pase con rodilla. El detalle que faltaba era mantener el underhook durante todo el movimiento y no soltarlo al cambiar de cadera.
+
+* Ganar el control interior antes de mover la rodilla
+* Fijar el hombro y deslizar la rodilla sin levantar el peso
+* Liberar el pie y estabilizar el control lateral`,
+    },
+  ];
+}
+
+export const initialBitacoras: Bitacora[] = buildInitialBitacoras();
 export const students = [
   { name: "Alejandro Martínez", initials: "AM", belt: "Azul", attendance: 92, sessions: 48 },
   { name: "Lucía Fernández", initials: "LF", belt: "Blanco", attendance: 86, sessions: 24 },
