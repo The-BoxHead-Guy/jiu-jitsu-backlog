@@ -9,7 +9,14 @@ import {
   type ReactNode,
 } from "react";
 
-import type { Bitacora, Session, Technique, TechniqueDraft, TechniqueEdit } from "./data";
+import type {
+  ClassNote,
+  ClassNoteDraft,
+  Session,
+  Technique,
+  TechniqueDraft,
+  TechniqueEdit,
+} from "./data";
 import {
   seedState,
   type GamePlan,
@@ -23,12 +30,12 @@ export type SaveStatus = "idle" | "saving" | "error";
 type TrainingStore = {
   techniques: Technique[];
   sessions: Session[];
-  bitacoras: Bitacora[];
+  classNotes: ClassNote[];
   review: (id: number) => void;
   addSession: (session: Omit<Session, "id">) => void;
-  addBitacora: (draft: Omit<Bitacora, "id">) => number;
-  updateBitacora: (id: number, edit: Partial<Omit<Bitacora, "id">>) => void;
-  deleteBitacora: (id: number) => void;
+  addClassNote: (draft: ClassNoteDraft) => number;
+  updateClassNote: (id: number, edit: Partial<ClassNoteDraft>) => void;
+  deleteClassNote: (id: number) => void;
   createTechnique: (draft: TechniqueDraft) => number;
   updateTechnique: (id: number, edit: TechniqueEdit) => void;
   deleteTechnique: (id: number) => void;
@@ -110,7 +117,7 @@ export function TrainingProvider({
     () => ({
       techniques: state.techniques,
       sessions: state.sessions,
-      bitacoras: state.bitacoras,
+      classNotes: state.classNotes,
       joined: state.joined,
       gamePlan: state.gamePlan,
       saveStatus,
@@ -138,25 +145,25 @@ export function TrainingProvider({
             ...current.sessions,
           ],
         })),
-      addBitacora: (draft) => {
-        const id = Math.max(0, ...stateRef.current.bitacoras.map((item) => item.id)) + 1;
+      addClassNote: (draft) => {
+        const id = Math.max(0, ...stateRef.current.classNotes.map((item) => item.id)) + 1;
         commit((current) => ({
           ...current,
-          bitacoras: [{ ...draft, id }, ...current.bitacoras],
+          classNotes: [{ ...draft, id }, ...current.classNotes],
         }));
         return id;
       },
-      updateBitacora: (id, edit) =>
+      updateClassNote: (id, edit) =>
         commit((current) => ({
           ...current,
-          bitacoras: current.bitacoras.map((bitacora) =>
-            bitacora.id === id ? { ...bitacora, ...edit } : bitacora,
+          classNotes: current.classNotes.map((classNote) =>
+            classNote.id === id ? { ...classNote, ...edit } : classNote,
           ),
         })),
-      deleteBitacora: (id) =>
+      deleteClassNote: (id) =>
         commit((current) => ({
           ...current,
-          bitacoras: current.bitacoras.filter((bitacora) => bitacora.id !== id),
+          classNotes: current.classNotes.filter((classNote) => classNote.id !== id),
         })),
       createTechnique: (draft) => {
         const id = Math.max(0, ...stateRef.current.techniques.map((item) => item.id)) + 1;
