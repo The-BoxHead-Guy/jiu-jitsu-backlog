@@ -7,9 +7,13 @@ import { TrainingProvider, useTraining } from "./store";
 function Probe() {
   const {
     sessions,
+    bitacoras,
     joined,
     saveStatus,
     addSession,
+    addBitacora,
+    updateBitacora,
+    deleteBitacora,
     techniques,
     createTechnique,
     updateTechnique,
@@ -18,6 +22,7 @@ function Probe() {
   return (
     <>
       <span data-testid="sessions">{sessions.length}</span>
+      <span data-testid="bitacoras">{bitacoras.length}</span>
       <span data-testid="joined">{joined.length}</span>
       <span data-testid="status">{saveStatus}</span>
       <span data-testid="techniques">{techniques.length}</span>
@@ -66,6 +71,20 @@ function Probe() {
         update
       </button>
       <button onClick={() => deleteTechnique(7)}>delete</button>
+      <button
+        onClick={() =>
+          addBitacora({
+            date: "2026-11-28",
+            type: "Gi",
+            title: "Clase de prueba",
+            body: "* Paso uno\n1. Opción uno",
+          })
+        }
+      >
+        add-bitacora
+      </button>
+      <button onClick={() => updateBitacora(3, { body: "Cuerpo editado" })}>update-bitacora</button>
+      <button onClick={() => deleteBitacora(3)}>delete-bitacora</button>
     </>
   );
 }
@@ -142,5 +161,36 @@ describe("TrainingProvider", () => {
     await waitFor(() => expect(save).toHaveBeenCalledTimes(3));
     const deleted = save.mock.calls[2]?.[1].techniques;
     expect(deleted?.some((technique) => technique.id === 7)).toBe(false);
+  });
+
+  it("creates, updates and deletes a bitacora through the repository", async () => {
+    const { repository, save } = createRepository(seedState());
+
+    render(
+      <TrainingProvider repository={repository}>
+        <Probe />
+      </TrainingProvider>,
+    );
+
+    await waitFor(() => expect(screen.getByTestId("bitacoras")).toHaveTextContent("2"));
+
+    fireEvent.click(screen.getByRole("button", { name: "add-bitacora" }));
+    await waitFor(() => expect(save).toHaveBeenCalledTimes(1));
+    const created = save.mock.calls[0]?.[1].bitacoras[0];
+    expect(created).toMatchObject({
+      id: 3,
+      title: "Clase de prueba",
+      body: "* Paso uno\n1. Opción uno",
+    });
+
+    fireEvent.click(screen.getByRole("button", { name: "update-bitacora" }));
+    await waitFor(() => expect(save).toHaveBeenCalledTimes(2));
+    const updated = save.mock.calls[1]?.[1].bitacoras.find((bitacora) => bitacora.id === 3);
+    expect(updated?.body).toBe("Cuerpo editado");
+
+    fireEvent.click(screen.getByRole("button", { name: "delete-bitacora" }));
+    await waitFor(() => expect(save).toHaveBeenCalledTimes(3));
+    const remaining = save.mock.calls[2]?.[1].bitacoras;
+    expect(remaining?.some((bitacora) => bitacora.id === 3)).toBe(false);
   });
 });
