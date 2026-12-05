@@ -15,6 +15,7 @@ import {
   Swords,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { InstallNudge } from "@/features/pwa/install-nudge";
 import { PageHeading } from "@/features/training/shell";
 import { useTraining } from "@/features/training/store";
 import { TechniqueCard } from "@/features/training/technique-card";
@@ -110,6 +111,7 @@ function Dashboard() {
           <i />
         </div>
       </section>
+      <InstallNudge />
       <section className="stats-grid" aria-label="Resumen de entrenamiento">
         <article className="stat-card">
           <div className="stat-label">
