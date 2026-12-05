@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AcademyRouteImport } from './routes/academy'
+import { Route as ClassesRouteImport } from './routes/classes'
 import { Route as EventsRouteImport } from './routes/events'
 import { Route as GamePlanRouteImport } from './routes/game-plan'
 import { Route as HistoryRouteImport } from './routes/history'
@@ -26,6 +27,11 @@ const IndexRoute = IndexRouteImport.update({
 const AcademyRoute = AcademyRouteImport.update({
   id: '/academy',
   path: '/academy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ClassesRoute = ClassesRouteImport.update({
+  id: '/classes',
+  path: '/classes',
   getParentRoute: () => rootRouteImport,
 } as any)
 const EventsRoute = EventsRouteImport.update({
@@ -62,6 +68,7 @@ const TechniquesRoute = TechniquesRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/academy': typeof AcademyRoute
+  '/classes': typeof ClassesRoute
   '/events': typeof EventsRoute
   '/game-plan': typeof GamePlanRoute
   '/history': typeof HistoryRoute
@@ -72,6 +79,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/academy': typeof AcademyRoute
+  '/classes': typeof ClassesRoute
   '/events': typeof EventsRoute
   '/game-plan': typeof GamePlanRoute
   '/history': typeof HistoryRoute
@@ -83,6 +91,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/academy': typeof AcademyRoute
+  '/classes': typeof ClassesRoute
   '/events': typeof EventsRoute
   '/game-plan': typeof GamePlanRoute
   '/history': typeof HistoryRoute
@@ -95,6 +104,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/academy'
+    | '/classes'
     | '/events'
     | '/game-plan'
     | '/history'
@@ -105,6 +115,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/academy'
+    | '/classes'
     | '/events'
     | '/game-plan'
     | '/history'
@@ -115,6 +126,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/academy'
+    | '/classes'
     | '/events'
     | '/game-plan'
     | '/history'
@@ -126,6 +138,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AcademyRoute: typeof AcademyRoute
+  ClassesRoute: typeof ClassesRoute
   EventsRoute: typeof EventsRoute
   GamePlanRoute: typeof GamePlanRoute
   HistoryRoute: typeof HistoryRoute
@@ -148,6 +161,13 @@ declare module '@tanstack/react-router' {
       path: '/academy'
       fullPath: '/academy'
       preLoaderRoute: typeof AcademyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/classes': {
+      id: '/classes'
+      path: '/classes'
+      fullPath: '/classes'
+      preLoaderRoute: typeof ClassesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/events': {
@@ -198,6 +218,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AcademyRoute: AcademyRoute,
+  ClassesRoute: ClassesRoute,
   EventsRoute: EventsRoute,
   GamePlanRoute: GamePlanRoute,
   HistoryRoute: HistoryRoute,

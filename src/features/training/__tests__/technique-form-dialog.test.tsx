@@ -1,11 +1,11 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { beforeAll, describe, expect, it, vi } from "vitest";
 
-import { seedState, type TrainingRepository, type TrainingState } from "./repository";
-import { TrainingProvider } from "./store";
-import { TechniqueFormDialog } from "./technique-form-dialog";
+import { seedState, type TrainingRepository, type TrainingState } from "../repository";
+import { TrainingProvider } from "../store";
+import { TechniqueFormDialog } from "../technique-form-dialog";
 
-vi.mock("./video-fns", () => ({
+vi.mock("../video-fns", () => ({
   fetchVideoTitle: vi.fn(async () => ({ ok: true, title: "Título obtenido" })),
 }));
 

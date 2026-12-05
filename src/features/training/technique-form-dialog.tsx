@@ -11,7 +11,7 @@ import {
 } from "@/components/ui/dialog";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { parseYouTubeVideoId } from "@/lib/youtube";
-import type { Technique, TechniqueVideo } from "./data";
+import type { Technique, TechniqueDraft, TechniqueVideo } from "./data";
 import { useTraining } from "./store";
 import { fetchVideoTitle } from "./video-fns";
 import { VideoThumbnail } from "./video-thumbnail";
@@ -24,10 +24,12 @@ export function TechniqueFormDialog({
   open,
   onOpenChange,
   technique,
+  initial,
 }: {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   technique?: Technique | null;
+  initial?: Partial<TechniqueDraft>;
 }) {
   const { techniques, createTechnique, updateTechnique, deleteTechnique } = useTraining();
   const isEdit = Boolean(technique);
@@ -48,20 +50,21 @@ export function TechniqueFormDialog({
 
   useEffect(() => {
     if (!open) return;
-    setName(technique?.name ?? "");
-    setCategory(technique?.category ?? "");
-    setPosition(technique?.position ?? "");
-    setStatus(technique?.status ?? "Por aprender");
-    setDescription(technique?.description ?? "");
-    setStepText(technique?.steps.join("\n") ?? "");
-    setVideos(technique?.videos.map((video) => ({ ...video })) ?? []);
+    const preset = technique ? undefined : initial;
+    setName(technique?.name ?? preset?.name ?? "");
+    setCategory(technique?.category ?? preset?.category ?? "");
+    setPosition(technique?.position ?? preset?.position ?? "");
+    setStatus(technique?.status ?? preset?.status ?? "Por aprender");
+    setDescription(technique?.description ?? preset?.description ?? "");
+    setStepText(technique?.steps.join("\n") ?? preset?.steps?.join("\n") ?? "");
+    setVideos(technique?.videos.map((video) => ({ ...video })) ?? preset?.videos ?? []);
     setVideoInput("");
     setVideoError("");
     setError("");
     setPending(false);
     setConfirmingDelete(false);
     setTab("datos");
-  }, [open, technique]);
+  }, [open, technique, initial]);
 
   const categories = [...new Set(techniques.map((item) => item.category))];
   const positions = [...new Set(techniques.map((item) => item.position))];

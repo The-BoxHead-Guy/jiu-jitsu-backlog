@@ -9,7 +9,14 @@ import {
   type ReactNode,
 } from "react";
 
-import type { Session, Technique, TechniqueDraft, TechniqueEdit } from "./data";
+import type {
+  ClassNote,
+  ClassNoteDraft,
+  Session,
+  Technique,
+  TechniqueDraft,
+  TechniqueEdit,
+} from "./data";
 import {
   seedState,
   type GamePlan,
@@ -23,8 +30,12 @@ export type SaveStatus = "idle" | "saving" | "error";
 type TrainingStore = {
   techniques: Technique[];
   sessions: Session[];
+  classNotes: ClassNote[];
   review: (id: number) => void;
   addSession: (session: Omit<Session, "id">) => void;
+  addClassNote: (draft: ClassNoteDraft) => number;
+  updateClassNote: (id: number, edit: Partial<ClassNoteDraft>) => void;
+  deleteClassNote: (id: number) => void;
   createTechnique: (draft: TechniqueDraft) => number;
   updateTechnique: (id: number, edit: TechniqueEdit) => void;
   deleteTechnique: (id: number) => void;
@@ -106,6 +117,7 @@ export function TrainingProvider({
     () => ({
       techniques: state.techniques,
       sessions: state.sessions,
+      classNotes: state.classNotes,
       joined: state.joined,
       gamePlan: state.gamePlan,
       saveStatus,
@@ -132,6 +144,26 @@ export function TrainingProvider({
             { ...session, id: Math.max(0, ...current.sessions.map((item) => item.id)) + 1 },
             ...current.sessions,
           ],
+        })),
+      addClassNote: (draft) => {
+        const id = Math.max(0, ...stateRef.current.classNotes.map((item) => item.id)) + 1;
+        commit((current) => ({
+          ...current,
+          classNotes: [{ ...draft, id }, ...current.classNotes],
+        }));
+        return id;
+      },
+      updateClassNote: (id, edit) =>
+        commit((current) => ({
+          ...current,
+          classNotes: current.classNotes.map((classNote) =>
+            classNote.id === id ? { ...classNote, ...edit } : classNote,
+          ),
+        })),
+      deleteClassNote: (id) =>
+        commit((current) => ({
+          ...current,
+          classNotes: current.classNotes.filter((classNote) => classNote.id !== id),
         })),
       createTechnique: (draft) => {
         const id = Math.max(0, ...stateRef.current.techniques.map((item) => item.id)) + 1;

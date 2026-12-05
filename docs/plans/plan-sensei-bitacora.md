@@ -20,39 +20,39 @@
 
 ## Phase 1: Data model and line classification
 
-- [ ] In `src/features/training/data.ts`, add `export type BitacoraType = "Gi" | "No-Gi" | "Open mat"` and `export type Bitacora = { id: number; date: string; type: BitacoraType; title: string; body: string }`.
-- [ ] In the same file, add `buildInitialBitacoras(today: Date = new Date()): Bitacora[]` returning two entries: one reproducing the motivating guardia-cerrada note verbatim (imperfect spelling included) dated with `daysAgoISO(2, today)`, and a shorter second note dated `daysAgoISO(9, today)`; export `initialBitacoras`.
-- [ ] Create `src/lib/note-lines.ts` exporting `type NoteLine = { kind: "paragraph"; text: string } | { kind: "bullet"; text: string } | { kind: "ordered"; marker: number; text: string }`, `parseNoteLines(body: string): NoteLine[]` (blank lines separate blocks; `*`/`-`/`•` prefixes become bullets; `1.`/`1)` become ordered items; everything else is a paragraph; input is trimmed but never rewritten), and `splitSteps(body: string): string[]` returning non-empty bullet and ordered texts with markers stripped.
-- [ ] Add `src/lib/note-lines.test.ts` covering the motivating note (4 bullets from the trunk, 3 ordered options), a `-` list, mixed paragraph and list input, and a body with only prose.
-- [ ] In `src/features/training/repository.ts`, add `bitacoraSchema` (`id` nonnegative int, `date` `/^\d{4}-\d{2}-\d{2}$/`, `type` the three-value enum, `title` trimmed max 120 default `""`, `body` max 8 000) and `bitacoras: z.array(bitacoraSchema).max(500).default([])` on `trainingStateSchema`; keep `version: z.literal(1)` and add `initialBitacoras` to `seedState`.
-- [ ] Extend `src/features/training/repository.test.ts` with a legacy payload that has no `bitacoras` and asserts it parses to `[]`, and one whose `body` exceeds 8 000 chars and fails.
-- [ ] **Gate:** `pnpm test` passes including `note-lines.test.ts` and the two new repository cases, and `pnpm typecheck` exits 0.
+- [x] In `src/features/training/data.ts`, add `export type BitacoraType = "Gi" | "No-Gi" | "Open mat"` and `export type Bitacora = { id: number; date: string; type: BitacoraType; title: string; body: string }`.
+- [x] In the same file, add `buildInitialBitacoras(today: Date = new Date()): Bitacora[]` returning two entries: one reproducing the motivating guardia-cerrada note verbatim (imperfect spelling included) dated with `daysAgoISO(2, today)`, and a shorter second note dated `daysAgoISO(9, today)`; export `initialBitacoras`.
+- [x] Create `src/lib/note-lines.ts` exporting `type NoteLine = { kind: "paragraph"; text: string } | { kind: "bullet"; text: string } | { kind: "ordered"; marker: number; text: string }`, `parseNoteLines(body: string): NoteLine[]` (blank lines separate blocks; `*`/`-`/`•` prefixes become bullets; `1.`/`1)` become ordered items; everything else is a paragraph; input is trimmed but never rewritten), and `splitSteps(body: string): string[]` returning non-empty bullet and ordered texts with markers stripped.
+- [x] Add `src/lib/note-lines.test.ts` covering the motivating note (4 bullets from the trunk, 3 ordered options), a `-` list, mixed paragraph and list input, and a body with only prose.
+- [x] In `src/features/training/repository.ts`, add `bitacoraSchema` (`id` nonnegative int, `date` `/^\d{4}-\d{2}-\d{2}$/`, `type` the three-value enum, `title` trimmed max 120 default `""`, `body` max 8 000) and `bitacoras: z.array(bitacoraSchema).max(500).default([])` on `trainingStateSchema`; keep `version: z.literal(1)` and add `initialBitacoras` to `seedState`.
+- [x] Extend `src/features/training/repository.test.ts` with a legacy payload that has no `bitacoras` and asserts it parses to `[]`, and one whose `body` exceeds 8 000 chars and fails.
+- [x] **Gate:** `pnpm test` passes including `note-lines.test.ts` and the two new repository cases, and `pnpm typecheck` exits 0.
 
 ## Phase 2: Store actions
 
-- [ ] In `src/features/training/store.tsx`, expose `bitacoras: Bitacora[]` and add `addBitacora(draft: Omit<Bitacora, "id">): number` (id `Math.max(0, ...ids) + 1`, prepended), `updateBitacora(id: number, edit: Partial<Omit<Bitacora, "id">>)` and `deleteBitacora(id: number)`, all through the existing `commit` queue.
-- [ ] Extend `src/features/training/store.test.tsx` with a probe that creates a bitácora, asserts the saved payload contains it with its body, updates the body, and deletes it.
-- [ ] **Gate:** `pnpm test` passes and the persisted payload after `addBitacora` contains the new entry with its full body.
+- [x] In `src/features/training/store.tsx`, expose `bitacoras: Bitacora[]` and add `addBitacora(draft: Omit<Bitacora, "id">): number` (id `Math.max(0, ...ids) + 1`, prepended), `updateBitacora(id: number, edit: Partial<Omit<Bitacora, "id">>)` and `deleteBitacora(id: number)`, all through the existing `commit` queue.
+- [x] Extend `src/features/training/store.test.tsx` with a probe that creates a bitácora, asserts the saved payload contains it with its body, updates the body, and deletes it.
+- [x] **Gate:** `pnpm test` passes and the persisted payload after `addBitacora` contains the new entry with its full body.
 
 ## Phase 3: Route, list and inline editor
 
-- [ ] Create `src/routes/classes.tsx` with `createFileRoute("/classes")`, `head: () => pageHead("Bitácora de clases", "Lo que enseñas hoy se convierte en el material de mañana.")`, a `PageHeading` with a "Nueva bitácora" button, and a toolbar whose filter tabs are `Todos` / `Gi` / `No-Gi` / `Open mat` plus a text input that filters on `body`, `title` and `date` (case- and accent-insensitive via `normalize("NFD")`).
-- [ ] Render bitácoras grouped by `date`, newest first, using `formatLongDate`; each card shows the type badge, the derived title (first non-empty line when `title` is blank, truncated) and the body via `parseNoteLines` as `<p>`, `<ul>` and `<ol>`, with `**bold**` spans only.
-- [ ] Implement inline editing in a `BitacoraCard` component: read mode renders the parsed body; "Editar" swaps in the date, type, title and body fields. The body writes to local state and commits debounced at 800 ms, flushing on blur and unmount; a brand-new draft is discarded rather than saved if it is closed empty. Show the existing `saveStatus` state, not a new indicator.
-- [ ] Add the delete action with an inline confirm (the same two-step pattern as the technique form, no `window.confirm`).
-- [ ] Show an empty state when there are no bitácoras and a `prototype-notice` stating the write-ups are demo data saved anonymously in this browser, with no accounts and no notifications.
-- [ ] In `src/features/training/shell.tsx`, add `{ to: "/classes", label: "Bitácora de clases", icon: NotebookPen }` to `community`, rename the `community-label` text from "COMUNIDAD" to "ACADEMIA", and confirm the breadcrumb and mobile "Más" sheet pick it up from the same array.
-- [ ] **Gate:** `pnpm dev` shows `/classes` in the sidebar and the mobile sheet; a new bitácora saves while typing and survives a reload; an empty draft leaves no record; type and text filters narrow the list; `pnpm typecheck` exits 0.
+- [x] Create `src/routes/classes.tsx` with `createFileRoute("/classes")`, `head: () => pageHead("Bitácora de clases", "Lo que enseñas hoy se convierte en el material de mañana.")`, a `PageHeading` with a "Nueva bitácora" button, and a toolbar whose filter tabs are `Todos` / `Gi` / `No-Gi` / `Open mat` plus a text input that filters on `body`, `title` and `date` (case- and accent-insensitive via `normalize("NFD")`).
+- [x] Render bitácoras grouped by `date`, newest first, using `formatLongDate`; each card shows the type badge, the derived title (first non-empty line when `title` is blank, truncated) and the body via `parseNoteLines` as `<p>`, `<ul>` and `<ol>`, with `**bold**` spans only.
+- [x] Implement inline editing in a `BitacoraCard` component: read mode renders the parsed body; "Editar" swaps in the date, type, title and body fields. The body writes to local state and commits debounced at 800 ms, flushing on blur and unmount; a brand-new draft is discarded rather than saved if it is closed empty. Show the existing `saveStatus` state, not a new indicator.
+- [x] Add the delete action with an inline confirm (the same two-step pattern as the technique form, no `window.confirm`).
+- [x] Show an empty state when there are no bitácoras and a `prototype-notice` stating the write-ups are demo data saved anonymously in this browser, with no accounts and no notifications.
+- [x] In `src/features/training/shell.tsx`, add `{ to: "/classes", label: "Bitácora de clases", icon: NotebookPen }` to `community`, rename the `community-label` text from "COMUNIDAD" to "ACADEMIA", and confirm the breadcrumb and mobile "Más" sheet pick it up from the same array.
+- [x] **Gate:** `pnpm dev` shows `/classes` in the sidebar and the mobile sheet; a new bitácora saves while typing and survives a reload; an empty draft leaves no record; type and text filters narrow the list; `pnpm typecheck` exits 0.
 
 ## Phase 4: Rendering polish and promotion actions
 
-- [ ] Add `initial?: Partial<TechniqueDraft>` to `TechniqueFormDialog` and seed `name`, `category`, `position`, `description` and `stepText` from it on open when `technique` is absent; existing edit and create flows are unchanged.
-- [ ] On each bitácora card add "Convertir en técnica", which opens `TechniqueFormDialog` with `stepText = splitSteps(body).join("\n")`, `description` set to the first paragraph and `position` empty, and closes back to the bitácora after saving.
-- [ ] On each bitácora card add "Convertir en plan de juego", opening a small dialog with `splitSteps(body).slice(0, 3)` as editable inputs that writes `{ title, choices, notes }` through `saveGamePlan`; guard it behind a confirmation line because it overwrites the existing plan.
-- [ ] **Gate:** in the browser, promoting the seeded note opens the technique dialog with 7 pre-filled lines and saves a technique whose steps match; promoting it to a game plan writes three choices that appear on `/game-plan`; `pnpm test` and `pnpm typecheck` exit 0.
+- [x] Add `initial?: Partial<TechniqueDraft>` to `TechniqueFormDialog` and seed `name`, `category`, `position`, `description` and `stepText` from it on open when `technique` is absent; existing edit and create flows are unchanged.
+- [x] On each bitácora card add "Convertir en técnica", which opens `TechniqueFormDialog` with `stepText = splitSteps(body).join("\n")`, `description` set to the first paragraph and `position` empty, and closes back to the bitácora after saving.
+- [x] On each bitácora card add "Convertir en plan de juego", opening a small dialog with `splitSteps(body).slice(0, 3)` as editable inputs that writes `{ title, choices, notes }` through `saveGamePlan`; guard it behind a confirmation line because it overwrites the existing plan.
+- [x] **Gate:** in the browser, promoting the seeded note opens the technique dialog with 7 pre-filled lines and saves a technique whose steps match; promoting it to a game plan writes three choices that appear on `/game-plan`; `pnpm test` and `pnpm typecheck` exit 0.
 
 ## Phase 5: Styles and full verification
 
-- [ ] Add `.bitacora-list`, `.bitacora-card`, `.bitacora-body`, `.bitacora-toolbar` and `.note-prose` to `src/styles.css` following `docs/agents/css-conventions.md`: `rem` units, BEM, `is-` state classes, mobile-first with `min-width` breakpoints at 40rem/48rem/64rem/80rem, reusing existing radius, spacing and type tokens.
-- [ ] Verify the write-up column is readable at 320 px (wrapped prose, no horizontal scroll) and that the inline editor's textarea, date input and type select stack without overflow.
-- [ ] **Gate:** `pnpm test`, `pnpm lint`, `pnpm typecheck` and `pnpm build` all exit 0; `/classes` at 320 px has no horizontal scroll and the card editor works with keyboard only.
+- [x] Add `.bitacora-list`, `.bitacora-card`, `.bitacora-body`, `.bitacora-toolbar` and `.note-prose` to `src/styles.css` following `docs/agents/css-conventions.md`: `rem` units, BEM, `is-` state classes, mobile-first with `min-width` breakpoints at 40rem/48rem/64rem/80rem, reusing existing radius, spacing and type tokens.
+- [x] Verify the write-up column is readable at 320 px (wrapped prose, no horizontal scroll) and that the inline editor's textarea, date input and type select stack without overflow.
+- [x] **Gate:** `pnpm test`, `pnpm lint`, `pnpm typecheck` and `pnpm build` all exit 0; `/classes` at 320 px has no horizontal scroll and the card editor works with keyboard only.

@@ -19,6 +19,7 @@ import {
   Check,
   Command,
   CircleHelp,
+  NotebookPen,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -40,6 +41,7 @@ const navigation = [
 ] as const;
 const community = [
   { to: "/academy", label: "Mi academia", icon: Users },
+  { to: "/classes", label: "Bitácora de clases", icon: NotebookPen },
   { to: "/events", label: "Eventos", icon: CalendarDays },
 ] as const;
 export function Brand() {
@@ -92,7 +94,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             </Button>
           ))}
         </nav>
-        <div className="nav-label community-label">COMUNIDAD</div>
+        <div className="nav-label community-label">ACADEMIA</div>
         <nav>
           {community.map((n) => (
             <Button variant="ghost" asChild key={n.to}>

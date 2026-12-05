@@ -1,5 +1,8 @@
 ## Prototype architecture
-- Keep fictional training records and pure filtering logic in `src/features/training/data.ts` so all prototype screens share consistent data.
+- Keep fictional training records in `src/features/training/data.ts` and pure filtering/derivation helpers in `src/features/training/lib/` so all prototype screens share consistent data.
+- Keep presentational components dumb: they receive data and render it. Put state, calculations and operations in a sibling `use-*.ts` hook, and reusable pure functions in the feature's `lib/` folder.
+- Use English identifiers for components, hooks, variables, types and CSS classes, even when the copy or data values are Spanish.
+- Tests live in `src/features/{feature}/__tests__/`, never next to the component or under `src/routes/`.
 - Keep the client store in React context and write every mutation through the `TrainingRepository` seam to the anonymous, cookie-scoped Netlify Blobs profile; do not imply real accounts, cross-device sync, or external sharing.
 - Technique videos store the YouTube ID plus a cached title; thumbnails use YouTube's `vi_webp/<id>/hqdefault.webp` and titles are fetched server-side at save time.
 
