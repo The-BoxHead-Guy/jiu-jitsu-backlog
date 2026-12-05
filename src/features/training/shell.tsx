@@ -20,8 +20,10 @@ import {
   Command,
   CircleHelp,
   NotebookPen,
+  Download,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useInstall } from "@/features/pwa/install-context";
 import {
   Dialog,
   DialogContent,
@@ -68,6 +70,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   const [query, setQuery] = useState("");
   const [searchOpen, setSearchOpen] = useState(false);
   const { techniques, saveStatus } = useTraining();
+  const { canOfferInstall, openDialog: openInstallDialog } = useInstall();
   return (
     <div className="app-shell">
       <aside className="sidebar">
@@ -124,6 +127,11 @@ export function AppShell({ children }: { children: ReactNode }) {
           <Button variant="ghost" className="help-button" onClick={() => setHelp(true)}>
             <CircleHelp /> Ayuda y feedback <ArrowUpRight size={14} />
           </Button>
+          {canOfferInstall && (
+            <Button variant="ghost" className="install-entry" onClick={openInstallDialog}>
+              <Download /> <span>Instalar app</span> <ArrowUpRight size={14} />
+            </Button>
+          )}
           <div className="user-profile">
             <span className="profile-avatar">AM</span>
             <span>
@@ -264,6 +272,7 @@ export function AppShell({ children }: { children: ReactNode }) {
 function MobileTabBar({ path }: { path: string }) {
   const [moreOpen, setMoreOpen] = useState(false);
   const communityActive = community.some((n) => n.to === path);
+  const { canOfferInstall, openDialog: openInstallDialog } = useInstall();
   return (
     <>
       {moreOpen && (
@@ -282,6 +291,20 @@ function MobileTabBar({ path }: { path: string }) {
                 <span>{n.label}</span>
               </Link>
             ))}
+            {canOfferInstall && (
+              <button
+                type="button"
+                role="menuitem"
+                className="mobile-tabbar__install"
+                onClick={() => {
+                  setMoreOpen(false);
+                  openInstallDialog();
+                }}
+              >
+                <Download size={18} />
+                <span>Instalar app</span>
+              </button>
+            )}
           </div>
         </>
       )}
