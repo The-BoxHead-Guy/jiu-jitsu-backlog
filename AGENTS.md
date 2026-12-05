@@ -7,6 +7,7 @@
 - Technique videos store the YouTube ID plus a cached title; thumbnails use YouTube's `vi_webp/<id>/hqdefault.webp` and titles are fetched server-side at save time.
 
 - Mount the conceptual Three.js movement study only on the client-only study route; keep per-frame transforms in refs and state its instructional limitations.
+- The app is an installable PWA with a hand-written service worker and a minimal offline shell. Read `docs/agents/pwa.md` before changing install UI, manifest metadata, caching or icon generation.
 
 ## Mobile-first design
 
