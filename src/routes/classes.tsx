@@ -1,24 +1,18 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useMemo, useRef, useState } from "react";
 import { NotebookPen, Plus } from "lucide-react";
 
 import { PageHeading } from "@/features/training/shell";
 import { useTraining } from "@/features/training/store";
-import { BitacoraCard } from "@/features/training/bitacora-card";
+import { ClassNoteCard } from "@/features/training/class-note-card";
 import { pageHead } from "@/features/training/meta";
-import type { Bitacora, BitacoraType } from "@/features/training/data";
+import type { ClassNoteType } from "@/features/training/data";
+import { CLASS_NOTE_TYPES } from "@/features/training/lib/class-notes";
+import { useClassNotesPage } from "@/features/training/use-class-notes-page";
 import { formatLongDate } from "@/lib/dates";
 import { Button } from "@/components/ui/button";
 import { selectedClass } from "@/lib/utils";
 
-const TYPE_FILTERS: Array<"Todos" | BitacoraType> = ["Todos", "Gi", "No-Gi", "Open mat"];
-
-function normalize(value: string): string {
-  return value
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .toLowerCase();
-}
+const TYPE_FILTERS: Array<"Todos" | ClassNoteType> = ["Todos", ...CLASS_NOTE_TYPES];
 
 export const Route = createFileRoute("/classes")({
   head: () =>
@@ -27,51 +21,8 @@ export const Route = createFileRoute("/classes")({
 });
 
 export function Classes() {
-  const { bitacoras, addBitacora, updateBitacora, deleteBitacora } = useTraining();
-  const [typeFilter, setTypeFilter] = useState<"Todos" | BitacoraType>("Todos");
-  const [query, setQuery] = useState("");
-  const [draft, setDraft] = useState<{ key: number } | null>(null);
-  const draftIdRef = useRef<number | null>(null);
-  const [hiddenId, setHiddenId] = useState<number | null>(null);
-
-  const groups = useMemo(() => {
-    const term = normalize(query.trim());
-    const matches = bitacoras.filter((bitacora) => {
-      if (bitacora.id === hiddenId) return false;
-      if (typeFilter !== "Todos" && bitacora.type !== typeFilter) return false;
-      if (!term) return true;
-      return normalize(`${bitacora.date} ${bitacora.title} ${bitacora.body}`).includes(term);
-    });
-    const sorted = [...matches].sort((a, b) => b.date.localeCompare(a.date) || b.id - a.id);
-    const result: Array<{ date: string; items: Bitacora[] }> = [];
-    for (const bitacora of sorted) {
-      const last = result.at(-1);
-      if (last && last.date === bitacora.date) last.items.push(bitacora);
-      else result.push({ date: bitacora.date, items: [bitacora] });
-    }
-    return result;
-  }, [bitacoras, hiddenId, query, typeFilter]);
-
-  function startDraft() {
-    draftIdRef.current = null;
-    setHiddenId(null);
-    setDraft({ key: Date.now() });
-  }
-
-  function persistDraft(fields: Omit<Bitacora, "id">) {
-    if (draftIdRef.current === null) {
-      draftIdRef.current = addBitacora(fields);
-      setHiddenId(draftIdRef.current);
-    } else {
-      updateBitacora(draftIdRef.current, fields);
-    }
-  }
-
-  function closeDraft() {
-    draftIdRef.current = null;
-    setHiddenId(null);
-    setDraft(null);
-  }
+  const page = useClassNotesPage();
+  const { saveStatus, gamePlan, saveGamePlan } = useTraining();
 
   return (
     <>
@@ -80,19 +31,19 @@ export function Classes() {
         title="Bitácora de clases"
         subtitle="Lo que enseñas hoy se convierte en el material de mañana."
       >
-        <Button onClick={startDraft}>
+        <Button onClick={page.startDraft}>
           <Plus /> Nueva bitácora
         </Button>
       </PageHeading>
 
-      <div className="toolbar bitacora-toolbar">
+      <div className="toolbar class-note-toolbar">
         <div className="filter-tabs">
           {TYPE_FILTERS.map((option) => (
             <Button
               key={option}
               variant="ghost"
-              className={selectedClass(typeFilter, option)}
-              onClick={() => setTypeFilter(option)}
+              className={selectedClass(page.typeFilter, option)}
+              onClick={() => page.setTypeFilter(option)}
             >
               {option}
             </Button>
@@ -102,43 +53,49 @@ export function Classes() {
           className="filter-search"
           aria-label="Filtrar bitácoras"
           placeholder="Buscar por texto o fecha..."
-          value={query}
-          onChange={(event) => setQuery(event.target.value)}
+          value={page.query}
+          onChange={(event) => page.setQuery(event.target.value)}
         />
       </div>
 
-      {draft && (
-        <BitacoraCard
-          key={draft.key}
-          bitacora={null}
+      {page.draftKey !== null && (
+        <ClassNoteCard
+          key={page.draftKey}
+          note={null}
           isDraft
-          onPersist={persistDraft}
-          onClose={closeDraft}
+          onPersist={page.persistDraft}
+          onClose={page.closeDraft}
+          saveStatus={saveStatus}
+          planNotes={gamePlan.notes}
+          onSavePlan={saveGamePlan}
         />
       )}
 
-      {bitacoras.length === 0 && !draft ? (
+      {!page.hasNotes && page.draftKey === null ? (
         <div className="empty-state">
           <NotebookPen className="mx-auto mb-4" />
           <p>Tu bitácora está vacía.</p>
           <p className="muted-copy">
             Escribe la clase de hoy: el contexto, los pasos y las opciones que probaste.
           </p>
-          <Button onClick={startDraft}>
+          <Button onClick={page.startDraft}>
             <Plus /> Escribir la primera bitácora
           </Button>
         </div>
       ) : (
-        <div className="bitacora-list">
-          {groups.map((group) => (
-            <section className="bitacora-group" key={group.date}>
-              <h2 className="bitacora-group__date">{formatLongDate(group.date)}</h2>
-              {group.items.map((bitacora) => (
-                <BitacoraCard
-                  key={bitacora.id}
-                  bitacora={bitacora}
-                  onPersist={(fields) => updateBitacora(bitacora.id, fields)}
-                  onDelete={deleteBitacora}
+        <div className="class-note-list">
+          {page.groups.map((group) => (
+            <section className="class-note-group" key={group.date}>
+              <h2 className="class-note-group__date">{formatLongDate(group.date)}</h2>
+              {group.notes.map((note) => (
+                <ClassNoteCard
+                  key={note.id}
+                  note={note}
+                  onPersist={(draft) => page.updateNote(note.id, draft)}
+                  onDelete={page.deleteNote}
+                  saveStatus={saveStatus}
+                  planNotes={gamePlan.notes}
+                  onSavePlan={saveGamePlan}
                 />
               ))}
             </section>
@@ -146,7 +103,7 @@ export function Classes() {
         </div>
       )}
 
-      {groups.length === 0 && bitacoras.length > 0 && !draft && (
+      {page.groups.length === 0 && page.hasNotes && page.draftKey === null && (
         <p className="muted-copy">No hay bitácoras que coincidan con estos filtros.</p>
       )}
 
