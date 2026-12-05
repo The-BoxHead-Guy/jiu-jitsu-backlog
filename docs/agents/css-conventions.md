@@ -75,7 +75,8 @@ Write the base rules for the smallest screen, then add `min-width` queries:
   `.technique-card`.
 - State is a single documented convention: the `is-` prefix, applied directly to
   the block or element. Use `.is-active`, `.is-selected`, `.is-current`,
-  `.is-positive`, `.is-mastered`, `.is-waiting`, `.is-practice`, `.is-locked`.
+  `.is-positive`, `.is-mastered`, `.is-waiting`, `.is-practice`, `.is-locked`,
+  `.is-editing`.
 - Do not use bare ad-hoc words such as `selected`, `current`, `mastered`,
   `waiting`, `positive`. Add any new state class here before using it.
 - Colour variants that are not states use a BEM modifier, not `is-`: for example
