@@ -5,14 +5,27 @@ import {
   createRootRouteWithContext,
   useRouter,
   HeadContent,
+  ScriptOnce,
   Scripts,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
-import { type ReactNode } from "react";
+import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
+import { InstallProvider } from "@/features/pwa/install-context";
+import { InstallPrompt } from "@/features/pwa/install-prompt";
+import { registerServiceWorker } from "@/features/pwa/register";
 import { TrainingProvider } from "@/features/training/store";
 import { AppShell } from "@/features/training/shell";
+
+const INSTALL_CAPTURE_SCRIPT = `(function () {
+  if (window.__jjbInstallPromptBound) return;
+  window.__jjbInstallPromptBound = true;
+  window.addEventListener("beforeinstallprompt", function (event) {
+    event.preventDefault();
+    window.__jjbInstallPrompt = event;
+  });
+})();`;
 
 function NotFoundComponent() {
   return (
@@ -81,6 +94,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "The Jiu-Jitsu Backlog" },
       { name: "description", content: "Tu entrenamiento, tu evolución. Un diario de jiu-jitsu." },
+      { name: "theme-color", content: "#0b0d0b" },
+      { name: "mobile-web-app-capable", content: "yes" },
+      { name: "apple-mobile-web-app-capable", content: "yes" },
+      { name: "apple-mobile-web-app-status-bar-style", content: "black-translucent" },
+      { name: "apple-mobile-web-app-title", content: "Jiu-Jitsu Backlog" },
 
       { property: "og:title", content: "The Jiu-Jitsu Backlog" },
       {
@@ -96,6 +114,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: appCss,
       },
       { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
+      { rel: "manifest", href: "/manifest.webmanifest" },
+      { rel: "apple-touch-icon", href: "/icons/apple-touch-icon.png" },
       {
         rel: "stylesheet",
         href: "https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700&family=Manrope:wght@400;500;600;650;700;800&display=swap",
@@ -110,8 +130,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="es" className="dark">
+    <html lang="es" className="dark" suppressHydrationWarning>
       <head>
+        <ScriptOnce>{INSTALL_CAPTURE_SCRIPT}</ScriptOnce>
         <HeadContent />
       </head>
       <body>
@@ -125,14 +146,21 @@ function RootShell({ children }: { children: ReactNode }) {
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
 
+  useEffect(() => {
+    registerServiceWorker();
+  }, []);
+
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <TrainingProvider>
-        <AppShell>
-          <Outlet />
-        </AppShell>
-      </TrainingProvider>
+      <InstallProvider>
+        <TrainingProvider>
+          <AppShell>
+            <Outlet />
+          </AppShell>
+          <InstallPrompt />
+        </TrainingProvider>
+      </InstallProvider>
     </QueryClientProvider>
   );
 }

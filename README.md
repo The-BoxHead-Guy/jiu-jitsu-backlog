@@ -33,6 +33,11 @@ netlify deploy --build --prod   # production deploy
 
 The build command and publish directory live in `netlify.toml`.
 
+## PWA
+
+The app is installable and, once installed, opens in standalone mode. The service worker keeps a
+minimal offline shell; training data and mutations still require a connection.
+
 ## Privacy
 
 There are no accounts, analytics SDKs or tracking cookies. A random profile ID lives in an

@@ -1,7 +1,7 @@
 import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { beforeAll, describe, expect, it, vi } from "vitest";
 
-import { Classes } from "../../../routes/classes";
+import { ClassesPage } from "@/features/training/classes-page";
 import {
   seedState,
   type TrainingRepository,
@@ -32,7 +32,7 @@ function setup(state: TrainingState = seedState()) {
   const { repository, save } = createRepository(state);
   render(
     <TrainingProvider repository={repository}>
-      <Classes />
+      <ClassesPage />
     </TrainingProvider>,
   );
   return { save };
