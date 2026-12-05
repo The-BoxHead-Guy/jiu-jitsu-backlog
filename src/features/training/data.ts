@@ -187,17 +187,19 @@ export function buildInitialSessions(today: Date = new Date()): Session[] {
 
 export const initialSessions: Session[] = buildInitialSessions();
 
-export type BitacoraType = "Gi" | "No-Gi" | "Open mat";
+export type ClassNoteType = "Gi" | "No-Gi" | "Open mat";
 
-export type Bitacora = {
+export type ClassNote = {
   id: number;
   date: string;
-  type: BitacoraType;
+  type: ClassNoteType;
   title: string;
   body: string;
 };
 
-const guardiaCerradaNote = `Hoy trabajamos la guardia cerrada. La idea es cerrar el triangulo antes de que el rival se levante, controlando la postura desde el primer segundo.
+export type ClassNoteDraft = Omit<ClassNote, "id">;
+
+const closedGuardNote = `Hoy trabajamos la guardia cerrada. La idea es cerrar el triangulo antes de que el rival se levante, controlando la postura desde el primer segundo.
 
 * Romper la postura tirando de la solapa y la manga
 * Abrir la guardia y subir la pierna por el hombro
@@ -210,7 +212,7 @@ Fin del tronco. Si el rival esconde el brazo:
 2. Pasar a la omoplata si gira el cuerpo
 3. Volver a guardia y reiniciar el ataque`;
 
-export function buildInitialBitacoras(today: Date = new Date()): Bitacora[] {
+export function buildInitialClassNotes(today: Date = new Date()): ClassNote[] {
   const date = (daysAgo: number) => daysAgoISO(daysAgo, today);
   return [
     {
@@ -218,7 +220,7 @@ export function buildInitialBitacoras(today: Date = new Date()): Bitacora[] {
       date: date(2),
       type: "Gi",
       title: "Guardia cerrada: tronco y bifurcación",
-      body: guardiaCerradaNote,
+      body: closedGuardNote,
     },
     {
       id: 2,
@@ -234,7 +236,7 @@ export function buildInitialBitacoras(today: Date = new Date()): Bitacora[] {
   ];
 }
 
-export const initialBitacoras: Bitacora[] = buildInitialBitacoras();
+export const initialClassNotes: ClassNote[] = buildInitialClassNotes();
 export const students = [
   { name: "Alejandro Martínez", initials: "AM", belt: "Azul", attendance: 92, sessions: 48 },
   { name: "Lucía Fernández", initials: "LF", belt: "Blanco", attendance: 86, sessions: 24 },
