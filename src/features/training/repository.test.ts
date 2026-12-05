@@ -29,4 +29,17 @@ describe("training state schema", () => {
     state.techniques[0]!.videos = [{ id: "short", title: "" }];
     expect(trainingStateSchema.safeParse(state).success).toBe(false);
   });
+
+  it("defaults a legacy payload without bitacoras to an empty list", () => {
+    const state: Record<string, unknown> = { ...seedState() };
+    delete state["bitacoras"];
+    const parsed = trainingStateSchema.parse(state);
+    expect(parsed.bitacoras).toEqual([]);
+  });
+
+  it("rejects a bitacora body longer than 8000 characters", () => {
+    const state = seedState();
+    state.bitacoras[0]!.body = "x".repeat(8_001);
+    expect(trainingStateSchema.safeParse(state).success).toBe(false);
+  });
 });
