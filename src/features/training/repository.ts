@@ -1,6 +1,11 @@
 import { z } from "zod";
 
-import { buildInitialSessions, initialTechniques, type Technique } from "./data";
+import {
+  buildInitialBitacoras,
+  buildInitialSessions,
+  initialTechniques,
+  type Technique,
+} from "./data";
 
 const techniqueStatusSchema = z.enum(["Dominada", "En práctica", "Por aprender"]);
 
@@ -32,6 +37,14 @@ export const sessionSchema = z.object({
   note: z.string().max(2_000),
 });
 
+export const bitacoraSchema = z.object({
+  id: z.number().int().nonnegative(),
+  date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+  type: z.enum(["Gi", "No-Gi", "Open mat"]),
+  title: z.string().trim().max(120).default(""),
+  body: z.string().max(8_000),
+});
+
 export const gamePlanSchema = z.object({
   title: z.string().max(120),
   choices: z.array(z.string().max(120)).max(10),
@@ -42,6 +55,7 @@ export const trainingStateSchema = z.object({
   version: z.literal(1),
   techniques: z.array(techniqueSchema).max(100),
   sessions: z.array(sessionSchema).max(2_000),
+  bitacoras: z.array(bitacoraSchema).max(500).default([]),
   joined: z.array(z.number().int().nonnegative()).max(50),
   gamePlan: gamePlanSchema,
 });
@@ -76,6 +90,7 @@ export function seedState(today: Date = new Date()): TrainingState {
     version: 1,
     techniques: initialTechniques.map(cloneTechnique),
     sessions: buildInitialSessions(today),
+    bitacoras: buildInitialBitacoras(today),
     joined: [],
     gamePlan: emptyGamePlan(),
   };
