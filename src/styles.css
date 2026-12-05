@@ -1961,19 +1961,19 @@ td {
   max-width: 42rem;
 }
 
-.bitacora-toolbar {
+.class-note-toolbar {
   align-items: flex-start;
 }
-.bitacora-list {
+.class-note-list {
   display: grid;
   gap: 1.5rem;
 }
-.bitacora-group {
+.class-note-group {
   display: grid;
   gap: 0.75rem;
   min-width: 0;
 }
-.bitacora-group__date {
+.class-note-group__date {
   font-size: 0.75rem;
   font-weight: 600;
   line-height: 1.4;
@@ -1981,44 +1981,44 @@ td {
   text-transform: uppercase;
   color: var(--muted-foreground);
 }
-.bitacora-card {
+.class-note-card {
   min-width: 0;
   padding: 1.25rem;
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   background: var(--card);
 }
-.bitacora-card.is-editing {
+.class-note-card.is-editing {
   border-color: var(--primary);
 }
-.bitacora-card__top {
+.class-note-card__top {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   gap: 0.75rem;
 }
-.bitacora-card__top h3 {
+.class-note-card__top h3 {
   flex: 1;
   min-width: 0;
   font-size: 1rem;
   overflow-wrap: anywhere;
 }
-.bitacora-card__actions {
+.class-note-card__actions {
   display: flex;
   flex-wrap: wrap;
   gap: 0.25rem;
   margin-left: auto;
 }
-.bitacora-card__actions button,
-.bitacora-card__promote button {
+.class-note-card__actions button,
+.class-note-card__promote button {
   height: 2.75rem;
 }
-.bitacora-body {
+.class-note-body {
   min-width: 0;
   margin-top: 1rem;
   overflow-wrap: anywhere;
 }
-.bitacora-body__empty {
+.class-note-body__empty {
   font-size: 0.875rem;
   color: var(--muted-foreground);
 }
@@ -2050,7 +2050,7 @@ td {
   color: var(--foreground);
   font-weight: 600;
 }
-.bitacora-card__promote {
+.class-note-card__promote {
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
@@ -2058,22 +2058,22 @@ td {
   padding-top: 1rem;
   border-top: 1px solid var(--border);
 }
-.bitacora-card__promote button {
+.class-note-card__promote button {
   width: 100%;
 }
-.bitacora-editor {
+.class-note-editor {
   display: grid;
   gap: 1rem;
   min-width: 0;
   margin-top: 1rem;
 }
-.bitacora-editor__meta {
+.class-note-editor__meta {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 1rem;
 }
-.bitacora-editor label,
-.form-grid .bitacora-plan__confirm {
+.class-note-editor label,
+.form-grid .class-note-plan__confirm {
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
@@ -2081,60 +2081,60 @@ td {
   font-size: 0.75rem;
   color: var(--muted-foreground);
 }
-.bitacora-editor input,
-.bitacora-editor select,
-.bitacora-editor textarea,
-.bitacora-toolbar .filter-search {
+.class-note-editor input,
+.class-note-editor select,
+.class-note-editor textarea,
+.class-note-toolbar .filter-search {
   min-width: 0;
   max-width: 100%;
 }
-.bitacora-editor textarea {
+.class-note-editor textarea {
   width: 100%;
   resize: vertical;
 }
-.bitacora-editor__footer {
+.class-note-editor__footer {
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 0.75rem;
 }
-.bitacora-editor__status {
+.class-note-editor__status {
   display: flex;
   align-items: center;
   gap: 0.5rem;
   font-size: 0.75rem;
   color: var(--primary);
 }
-.bitacora-confirm {
+.class-note-confirm {
   display: grid;
   gap: 1rem;
   margin-top: 1rem;
 }
-.bitacora-confirm p {
+.class-note-confirm p {
   font-size: 0.875rem;
   line-height: 1.7;
 }
-.form-grid .bitacora-plan__confirm {
+.form-grid .class-note-plan__confirm {
   flex-direction: row;
   align-items: flex-start;
-  gap: 0.625rem;
+  gap: 0.5rem;
   font-size: 0.875rem;
   line-height: 1.5;
   color: var(--foreground);
 }
-.form-grid .bitacora-plan__confirm input {
-  margin-top: 0.2rem;
+.form-grid .class-note-plan__confirm input {
+  margin-top: 0.25rem;
 }
 
 @media (min-width: 40rem) {
-  .bitacora-editor__meta {
+  .class-note-editor__meta {
     grid-template-columns: 1fr 1fr;
   }
-  .bitacora-card__promote {
+  .class-note-card__promote {
     flex-direction: row;
   }
-  .bitacora-card__promote button {
+  .class-note-card__promote button {
     width: auto;
   }
 }
