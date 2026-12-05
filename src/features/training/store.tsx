@@ -9,7 +9,7 @@ import {
   type ReactNode,
 } from "react";
 
-import type { Session, Technique, TechniqueDraft, TechniqueEdit } from "./data";
+import type { Bitacora, Session, Technique, TechniqueDraft, TechniqueEdit } from "./data";
 import {
   seedState,
   type GamePlan,
@@ -23,8 +23,12 @@ export type SaveStatus = "idle" | "saving" | "error";
 type TrainingStore = {
   techniques: Technique[];
   sessions: Session[];
+  bitacoras: Bitacora[];
   review: (id: number) => void;
   addSession: (session: Omit<Session, "id">) => void;
+  addBitacora: (draft: Omit<Bitacora, "id">) => number;
+  updateBitacora: (id: number, edit: Partial<Omit<Bitacora, "id">>) => void;
+  deleteBitacora: (id: number) => void;
   createTechnique: (draft: TechniqueDraft) => number;
   updateTechnique: (id: number, edit: TechniqueEdit) => void;
   deleteTechnique: (id: number) => void;
@@ -106,6 +110,7 @@ export function TrainingProvider({
     () => ({
       techniques: state.techniques,
       sessions: state.sessions,
+      bitacoras: state.bitacoras,
       joined: state.joined,
       gamePlan: state.gamePlan,
       saveStatus,
@@ -132,6 +137,26 @@ export function TrainingProvider({
             { ...session, id: Math.max(0, ...current.sessions.map((item) => item.id)) + 1 },
             ...current.sessions,
           ],
+        })),
+      addBitacora: (draft) => {
+        const id = Math.max(0, ...stateRef.current.bitacoras.map((item) => item.id)) + 1;
+        commit((current) => ({
+          ...current,
+          bitacoras: [{ ...draft, id }, ...current.bitacoras],
+        }));
+        return id;
+      },
+      updateBitacora: (id, edit) =>
+        commit((current) => ({
+          ...current,
+          bitacoras: current.bitacoras.map((bitacora) =>
+            bitacora.id === id ? { ...bitacora, ...edit } : bitacora,
+          ),
+        })),
+      deleteBitacora: (id) =>
+        commit((current) => ({
+          ...current,
+          bitacoras: current.bitacoras.filter((bitacora) => bitacora.id !== id),
         })),
       createTechnique: (draft) => {
         const id = Math.max(0, ...stateRef.current.techniques.map((item) => item.id)) + 1;
